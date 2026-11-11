@@ -1,0 +1,8 @@
+# Manual analysis fixes for Call of Duty: Black Ops (default.xex, the campaign and Zombies).
+
+[functions]
+# Branch targets the analyzer does not reach.
+0x8239C0D0 = {}
+
+# Called through pointers the analyzer cannot follow, found by running the game (each one stopped it).
+0x821B2EC0 = {}
