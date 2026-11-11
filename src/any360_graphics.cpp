@@ -44,6 +44,10 @@ REXCVAR_DEFINE_BOOL(any360_gpu_late_resolve_reads, true, "GPU",
                     "instead of waiting for the GPU (off: exact, ~1/3 slower in heavy scenes)");
 REXCVAR_DEFINE_BOOL(any360_gpu_watch_memory, true, "GPU",
                     "Any360: textures checked again once the CPU writes their memory (off: hashed again every frame)");
+REXCVAR_DEFINE_STRING(any360_reference_capture, "", "GPU",
+                      "Any360: with any360_gpu off, the runtime's GPU records a capture with its frames to <file>.a360cap "
+                      "when <file>.go appears (gfx_replay's reference; empty: none)");
+REXCVAR_DEFINE_INT32(any360_reference_capture_frames, 2, "GPU", "Any360: frames such a capture records");
 REXCVAR_DEFINE_STRING(any360_gpu_profile, "", "GPU",
                       "Any360: a file for samples of every thread (where the time goes; empty: none). With any360_gpu "
                       "off, the runtime's GPU is sampled and its frame rate reported the same way, for comparison");
@@ -64,6 +68,8 @@ namespace codbo {
 void StartAny360GraphicsIfAsked() {
   const auto log = [](const std::string& line) { REXLOG_INFO("{}", line); };
   if (!REXCVAR_GET(any360_gpu)) {
+    any360::host::rexglue::WatchReferenceCapture(REXCVAR_GET(any360_reference_capture),
+                                                 uint32_t(std::max(1, REXCVAR_GET(any360_reference_capture_frames))), log);
     // The runtime's GPU, measured as the binding measures its own: the same profile and frame rate report.
     if (!REXCVAR_GET(any360_gpu_profile).empty()) {
       any360::host::rexglue::StartSampling(REXCVAR_GET(any360_gpu_profile));
