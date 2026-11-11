@@ -3,8 +3,8 @@
  "date": "2026-11-11",
  "system_calls": {
   "total": 255,
-  "any360": 21,
-  "ready": 234,
+  "any360": 255,
+  "ready": 0,
   "runtime": 0,
   "stub": 0,
   "missing": 0

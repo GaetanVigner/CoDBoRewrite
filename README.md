@@ -11,7 +11,7 @@
 
 | | Where it stands |
 |---|---|
-| **System calls** | 21 of 255 on `any360::sys`, 234 more ready in Any360 (opt-in) |
+| **System calls** | 255 of 255 on `any360::sys` (opt-in) |
 | **Graphics** | `any360::gfx`, a Vulkan renderer handling 283 of 323 Xbox 360 GPU features (opt-in) |
 | **Host** | ReXGlue's loader, threads and window; Any360's own host is not started |
 | **Game code** | 1 of 18,915 functions rewritten in C++ (0.01%) |
@@ -26,8 +26,8 @@ The game's PowerPC executable is translated ahead of time into C++ ([ReXGlue](ht
 | Step | What runs under the game | State here |
 |---|---|---|
 | Recompiled | ReXGlue's runtime: emulated kernel, emulated GPU | `default.xex` (the campaign and Zombies) fully translated (18,886 functions; the ones reached only through pointers are declared in [config/](config/)); `default_mp.xex`, the multiplayer, is not recompiled yet |
-| System calls | `any360::sys`, native implementations of the Xbox 360 system calls | every call the game imports exists in `any360::sys` (the four only this game uses were added for it), but the game does not run on the full binding yet: it stops after its first network calls (see known problems). Opt-in: `--any360_sys_groups=stateless,files,objects,threads,memory,xam,input,audio` |
-| Graphics | `any360::gfx`, a Vulkan renderer fed by the game's own draw commands | opt-in: `--any360_gpu=true`; the game draws its first scenes through `any360::gfx` at 60 FPS (1,400 to 1,700 draws a frame), on ReXGlue's kernel |
+| System calls | `any360::sys`, native implementations of the Xbox 360 system calls | all eight groups, opt-in: `--any360_sys_groups=stateless,files,objects,threads,memory,xam,input,audio`; no call reaches ReXGlue's kernel in its first minute and a half, its local server's sockets on Any360's network (loopback: nothing leaves the machine) |
+| Graphics | `any360::gfx`, a Vulkan renderer fed by the game's own draw commands | opt-in: `--any360_gpu=true`; the game draws its first scenes through `any360::gfx` at 60 FPS (1,700 to 1,800 draws a frame with every system call on `any360::sys`) |
 | Library functions | `any360::xdk`, host versions of the XDK functions linked into the game | not started: the C runtime and XDK functions Any360 already has for the other titles are to be found in this executable and checked in game before they are bound |
 | Game code | C++ rewritten function by function, checked against the recompiled original | not started (the count is in the table above) |
 

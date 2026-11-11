@@ -4,70 +4,13 @@ Generated on 2026-11-11 with [PROGRESS.md](PROGRESS.md). The rewrite is done whe
 
 ## 1. System calls on any360::sys
 
-21 of 255 imports run on `any360::sys`; 234 do not yet.
+All 255 imports run on `any360::sys` (all eight groups, opt-in: `--any360_sys_groups=stateless,files,objects,threads,memory,xam,input,audio`; no call reaches ReXGlue's kernel in its first minute and a half, its local server's sockets on Any360's network (loopback: nothing leaves the machine)).
 
-| Group | Calls to switch | Of which Any360 already has | Missing in Any360 |
-|---|---|---|---|
-| stateless | 36 | 36 | 0 |
-| files | 26 | 26 | 0 |
-| objects | 23 | 23 | 0 |
-| threads | 31 | 31 | 0 |
-| memory | 19 | 19 | 0 |
-| xam | 87 | 87 | 0 |
-| input | 5 | 5 | 0 |
-| audio | 7 | 7 | 0 |
-
-<details><summary>stateless: 36 calls</summary>
-
-`DbgBreakPoint` `DbgPrint` `ExGetXConfigSetting` `KeBugCheck` `KeBugCheckEx` `RtlCaptureContext` `RtlCompareMemoryUlong` `RtlCompareStringN` `RtlFillMemoryUlong` `RtlImageXexHeaderField` `RtlInitAnsiString` `RtlInitUnicodeString` `RtlMultiByteToUnicodeN` `RtlNtStatusToDosError` `RtlRaiseException` `RtlTimeFieldsToTime` `RtlTimeToTimeFields` `RtlUnicodeToMultiByteN` `RtlUnwind` `RtlUpcaseUnicodeChar` `XGetAVPack` `XGetGameRegion` `XGetLanguage` `XamGetExecutionId` `XamGetSystemVersion` `XamVoiceClose` `XamVoiceCreate` `XamVoiceHeadsetPresent` `XamVoiceSubmitPacket` `XeCryptSha` `XeKeysConsolePrivateKeySign` `XeKeysConsoleSignatureVerification` `__C_specific_handler` `_snprintf` `_vsnprintf` `sprintf`
-
-</details>
-
-<details><summary>files: 26 calls</summary>
-
-`FscSetCacheElementCount` `IoCheckShareAccess` `IoCompleteRequest` `IoCreateDevice` `IoDeleteDevice` `IoDismountVolume` `IoDismountVolumeByFileHandle` `IoInvalidDeviceRequest` `IoRemoveShareAccess` `IoSetShareAccess` `NtCreateFile` `NtDeviceIoControlFile` `NtFlushBuffersFile` `NtOpenFile` `NtQueryDirectoryFile` `NtQueryFullAttributesFile` `NtQueryInformationFile` `NtQueryVolumeInformationFile` `NtReadFile` `NtReadFileScatter` `NtSetInformationFile` `NtWriteFile` `ObCreateSymbolicLink` `ObDeleteSymbolicLink` `StfsControlDevice` `StfsCreateDevice`
-
-</details>
-
-<details><summary>objects: 23 calls</summary>
-
-`KeResetEvent` `KeSetEvent` `KeWaitForMultipleObjects` `KeWaitForSingleObject` `NtCancelTimer` `NtClearEvent` `NtClose` `NtCreateEvent` `NtCreateMutant` `NtCreateSemaphore` `NtCreateTimer` `NtDuplicateObject` `NtPulseEvent` `NtReleaseMutant` `NtReleaseSemaphore` `NtSetEvent` `NtSetTimerEx` `NtWaitForMultipleObjectsEx` `NtWaitForSingleObjectEx` `ObDereferenceObject` `ObIsTitleObject` `ObReferenceObject` `ObReferenceObjectByHandle`
-
-</details>
-
-<details><summary>threads: 31 calls</summary>
-
-`ExCreateThread` `ExTerminateThread` `HalReturnToFirmware` `KeAcquireSpinLockAtRaisedIrql` `KeDelayExecutionThread` `KeEnterCriticalRegion` `KeGetCurrentProcessType` `KeInitializeDpc` `KeInsertQueueDpc` `KeLeaveCriticalRegion` `KeQueryBasePriorityThread` `KeQueryPerformanceFrequency` `KeQuerySystemTime` `KeReleaseSpinLockFromRaisedIrql` `KeSetAffinityThread` `KeSetBasePriorityThread` `KeTlsAlloc` `KeTlsFree` `KeTlsGetValue` `KeTlsSetValue` `KfAcquireSpinLock` `KfReleaseSpinLock` `KiApcNormalRoutineNop` `NtResumeThread` `NtSuspendThread` `NtYieldExecution` `RtlEnterCriticalSection` `RtlInitializeCriticalSection` `RtlInitializeCriticalSectionAndSpinCount` `RtlLeaveCriticalSection` `RtlTryEnterCriticalSection`
-
-</details>
-
-<details><summary>memory: 19 calls</summary>
-
-`ExAllocatePool` `ExAllocatePoolTypeWithTag` `ExFreePool` `KeLockL2` `KeUnlockL2` `MmAllocatePhysicalMemoryEx` `MmFreePhysicalMemory` `MmGetPhysicalAddress` `MmMapIoSpace` `MmQueryAddressProtect` `MmQueryStatistics` `MmSetAddressProtect` `NtAllocateVirtualMemory` `NtFreeVirtualMemory` `NtQueryVirtualMemory` `RtlFreeAnsiString` `RtlUnicodeStringToAnsiString` `XamAlloc` `XamFree`
-
-</details>
-
-<details><summary>xam: 87 calls</summary>
-
-`ExRegisterTitleTerminateNotification` `NetDll_WSACleanup` `NetDll_WSAGetLastError` `NetDll_WSAStartup` `NetDll_XNetConnect` `NetDll_XNetGetConnectStatus` `NetDll_XNetGetEthernetLinkStatus` `NetDll_XNetGetTitleXnAddr` `NetDll_XNetInAddrToString` `NetDll_XNetInAddrToXnAddr` `NetDll_XNetQosListen` `NetDll_XNetQosLookup` `NetDll_XNetQosRelease` `NetDll_XNetQosServiceLookup` `NetDll_XNetRandom` `NetDll_XNetServerToInAddr` `NetDll_XNetStartup` `NetDll_XNetUnregisterInAddr` `NetDll_XNetXnAddrToInAddr` `NetDll_XNetXnAddrToMachineId` `NetDll_XnpLogonGetStatus` `NetDll___WSAFDIsSet` `NetDll_bind` `NetDll_closesocket` `NetDll_connect` `NetDll_inet_addr` `NetDll_ioctlsocket` `NetDll_recv` `NetDll_recvfrom` `NetDll_select` `NetDll_send` `NetDll_sendto` `NetDll_setsockopt` `NetDll_socket` `XCustomGetLastActionPress` `XCustomSetAction` `XMsgCancelIORequest` `XMsgInProcessCall` `XMsgStartIORequest` `XMsgStartIORequestEx` `XNetLogonGetTitleID` `XNotifyGetNext` `XNotifyPositionUI` `XamContentClose` `XamContentCreateEnumerator` `XamContentCreateEx` `XamContentGetDeviceData` `XamContentGetDeviceState` `XamCreateEnumeratorHandle` `XamEnumerate` `XamGetPrivateEnumStructureFromHandle` `XamLoaderGetLaunchData` `XamLoaderLaunchTitle` `XamLoaderSetLaunchData` `XamLoaderTerminateTitle` `XamNotifyCreateListener` `XamSessionCreateHandle` `XamSessionRefObjByHandle` `XamShowDeviceSelectorUI` `XamShowDirtyDiscErrorUI` `XamShowFriendRequestUI` `XamShowFriendsUI` `XamShowGamerCardUIForXUID` `XamShowKeyboardUI` `XamShowMarketplaceDownloadItemsUI` `XamShowMarketplaceUI` `XamShowMessageBoxUIEx` `XamShowSigninUI` `XamTaskCloseHandle` `XamTaskSchedule` `XamTaskShouldExit` `XamUserAreUsersFriends` `XamUserCheckPrivilege` `XamUserGetMembershipTierFromXUID` `XamUserGetName` `XamUserGetOnlineCountryFromXUID` `XamUserGetSigninInfo` `XamUserGetSigninState` `XamUserGetXUID` `XamUserReadProfileSettings` `XamUserWriteProfileSettings` `XexCheckExecutablePrivilege` `XexGetModuleHandle` `XexGetProcedureAddress` `XexLoadImage` `XexLoadImageHeaders` `XexUnloadImage`
-
-</details>
-
-<details><summary>input: 5 calls</summary>
-
-`XamInputGetCapabilities` `XamInputGetKeystrokeEx` `XamInputGetState` `XamInputSetState` `XamUserGetDeviceContext`
-
-</details>
-
-<details><summary>audio: 7 calls</summary>
-
-`XAudioGetSpeakerConfig` `XAudioGetVoiceCategoryVolume` `XAudioRegisterRenderDriverClient` `XAudioSubmitRenderDriverFrame` `XAudioUnregisterRenderDriverClient` `XMACreateContext` `XMAReleaseContext`
-
-</details>
+Still to do: make it the default build (today it is opt-in), then remove the ReXGlue kernel from the link.
 
 ## 2. Graphics on any360::gfx
 
-The title draws through `any360::gfx`: opt-in: `--any360_gpu=true`; the game draws its first scenes through `any360::gfx` at 60 FPS (1,400 to 1,700 draws a frame), on ReXGlue's kernel.
+The title draws through `any360::gfx`: opt-in: `--any360_gpu=true`; the game draws its first scenes through `any360::gfx` at 60 FPS (1,700 to 1,800 draws a frame with every system call on `any360::sys`).
 
 Still to do: make it the default renderer (today ReXGlue's Xenos emulation is), then drop the emulated GPU from the build.
 
@@ -117,12 +60,10 @@ Order of work: symbol recovery and library recognition first (they shrink this l
 
 ## 6. This title
 
-- A network layer in `any360::sys`: the game runs a local server over loopback sockets even in solo play, and Any360 answers today as a console with no network (every socket call fails, no XNADDR). Until then the game's network calls stay on ReXGlue's runtime (`--any360_sys_runtime_calls=NetDll_...`), and mixing the two kernels stops it.
-- Then every system group on `any360::sys` through the campaign and Zombies: saves, sound, the gamepad.
+- Play it on the full binding past its first minute and a half: the menus, a campaign level, Zombies, saves, sound, the gamepad.
 - Recompile `default_mp.xex`, the multiplayer executable.
 - Find the XDK and C runtime functions Any360 already has (`memcpy`, `memset`, the string functions) in this executable and bind them after a check in game.
 
 ## Known problems
 
-- With every system group on `any360::sys` and the network on ReXGlue's runtime, the game stops a few seconds in, reading through a null pointer right after `XNetQosLookup` (answered by the runtime).
-- With only some groups switched, the game can report a missing asset (`couldn't find shell shock 'flashbang'`) or stop drawing: each group alone needs the others' objects (events, APCs, completion ports), so those runs say little; the full binding is what counts.
+- With only some system groups switched, the game can report a missing asset (`couldn't find shell shock 'flashbang'`) or stop drawing: each group alone needs the others' objects (events, APCs, completion ports), so those runs say little; the full binding is what counts.
