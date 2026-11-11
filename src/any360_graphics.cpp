@@ -42,6 +42,8 @@ REXCVAR_DEFINE_BOOL(any360_gpu_fences_when_captured, true, "GPU",
 REXCVAR_DEFINE_BOOL(any360_gpu_late_resolve_reads, true, "GPU",
                     "Any360: textures built from per-level resolves (Test Drive Unlimited's reflection maps) read the frame before "
                     "instead of waiting for the GPU (off: exact, ~1/3 slower in heavy scenes)");
+REXCVAR_DEFINE_BOOL(any360_gpu_watch_memory, true, "GPU",
+                    "Any360: textures checked again once the CPU writes their memory (off: hashed again every frame)");
 REXCVAR_DEFINE_STRING(any360_gpu_profile, "", "GPU",
                       "Any360: a file for samples of every thread (where the time goes; empty: none). With any360_gpu "
                       "off, the runtime's GPU is sampled and its frame rate reported the same way, for comparison");
@@ -85,6 +87,7 @@ void StartAny360GraphicsIfAsked() {
   options.fences_after_draws = REXCVAR_GET(any360_gpu_fences_after_draws);
   options.fences_when_captured = REXCVAR_GET(any360_gpu_fences_when_captured);
   options.late_resolve_reads = REXCVAR_GET(any360_gpu_late_resolve_reads);
+  options.watch_memory = REXCVAR_GET(any360_gpu_watch_memory);
   options.profile_path = REXCVAR_GET(any360_gpu_profile);
   options.capture_path = REXCVAR_GET(any360_gpu_capture);
   options.capture_kicks = uint32_t(std::max(1, REXCVAR_GET(any360_gpu_capture_kicks)));
