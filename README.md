@@ -11,12 +11,12 @@
 
 | | Where it stands |
 |---|---|
-| **System calls** | 255 of 255 on `any360::sys` (opt-in) |
-| **Graphics** | `any360::gfx`, a Vulkan renderer handling 283 of 323 Xbox 360 GPU features (opt-in) |
+| **System calls** | 255 of 255 on `any360::sys` |
+| **Graphics** | `any360::gfx`, a Vulkan renderer handling 283 of 323 Xbox 360 GPU features |
 | **Host** | ReXGlue's loader, threads and window; Any360's own host is not started |
 | **Game code** | 1 of 18,915 functions rewritten in C++ (0.01%) |
 
-Updated 2026-11-11. Every system call, module and rewritten function: [PROGRESS.md](docs/progress/PROGRESS.md). What is missing, step by step: [ROADMAP.md](docs/progress/ROADMAP.md). Function by function: [functions.csv](docs/progress/functions.csv).
+Updated 2026-11-12. Every system call, module and rewritten function: [PROGRESS.md](docs/progress/PROGRESS.md). What is missing, step by step: [ROADMAP.md](docs/progress/ROADMAP.md). Function by function: [functions.csv](docs/progress/functions.csv).
 <!-- progress:end -->
 
 ## What this is
@@ -26,8 +26,8 @@ The game's PowerPC executable is translated ahead of time into C++ ([ReXGlue](ht
 | Step | What runs under the game | State here |
 |---|---|---|
 | Recompiled | ReXGlue's runtime: emulated kernel, emulated GPU | `default.xex` (the campaign and Zombies) fully translated (18,886 functions; the ones reached only through pointers are declared in [config/](config/)); `default_mp.xex`, the multiplayer, is not recompiled yet |
-| System calls | `any360::sys`, native implementations of the Xbox 360 system calls | all eight groups, opt-in: `--any360_sys_groups=stateless,files,objects,threads,memory,xam,input,audio`; no call reaches ReXGlue's kernel in its first minute and a half, its local server's sockets on Any360's network (loopback: nothing leaves the machine) |
-| Graphics | `any360::gfx`, a Vulkan renderer fed by the game's own draw commands | opt-in: `--any360_gpu=true`; the game draws its first scenes through `any360::gfx` at 60 FPS (1,700 to 1,800 draws a frame with every system call on `any360::sys`) |
+| System calls | `any360::sys`, native implementations of the Xbox 360 system calls | all eight groups, by default; no call reaches ReXGlue's kernel, its local server's sockets on Any360's network (loopback: nothing leaves the machine) |
+| Graphics | `any360::gfx`, a Vulkan renderer fed by the game's own draw commands | by default; menus, a campaign level and Zombies drawn through `any360::gfx` at 60 FPS (1,700 to 1,800 draws a frame), 10 minutes in a level without a GPU reset |
 | Library functions | `any360::xdk`, host versions of the XDK functions linked into the game | not started: the C runtime and XDK functions Any360 already has for the other titles are to be found in this executable and checked in game before they are bound |
 | Game code | C++ rewritten function by function, checked against the recompiled original | not started (the count is in the table above) |
 
@@ -52,13 +52,13 @@ How it is designed and how far it is: [the project page](https://github.com/Gaet
 
 ## Running it on Any360
 
-Both bindings are opt-in:
+Both bindings are on by default: `codbo.exe` draws through `any360::gfx` and makes every Xbox system call on `any360::sys`. To run on ReXGlue's runtime instead, as recompiled:
 
 ```
-codbo.exe --any360_gpu=true --any360_sys_groups=stateless,files,objects,threads,memory,xam,input,audio
+codbo.exe --any360_gpu=false --any360_sys_groups=none
 ```
 
-`--any360_gpu=true` draws the game through `any360::gfx`; `--any360_sys_groups` puts the Xbox system calls on `any360::sys`. Without them the game runs on ReXGlue's runtime, as recompiled.
+`--any360_sys_groups` also takes a list of groups (`stateless,files,objects,threads,memory,xam,input,audio`), to put only some of them on `any360::sys`.
 
 ## Building
 

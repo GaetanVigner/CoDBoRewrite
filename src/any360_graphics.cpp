@@ -11,8 +11,9 @@
 
 #include "any360/host/rexglue.h"
 
-REXCVAR_DEFINE_BOOL(any360_gpu, false, "GPU",
-                    "Run the GPU through Any360 (any360::sys + any360::gfx) instead of the runtime's");
+REXCVAR_DEFINE_BOOL(any360_gpu, true, "GPU",
+                    "Run the GPU through Any360 (any360::sys + any360::gfx) instead of the runtime's (false: the "
+                    "runtime's GPU)");
 REXCVAR_DEFINE_STRING(any360_gpu_device, "", "GPU", "Any360: a substring of the Vulkan device name to prefer");
 REXCVAR_DEFINE_INT32(any360_gpu_vblank_hz, 0, "GPU",
                      "Any360: vertical blank interrupts a second (0: 60 with vsync, 1000 without)");

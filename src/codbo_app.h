@@ -27,10 +27,11 @@ class CodboApp : public rex::ReXApp {
     if (config.gpu_plugin.empty()) config.gpu_plugin = "xenos";
   }
 
-  // Any360's GPU, when asked, before the title's first Vd* call; then the system calls on any360::sys, the groups
-  // any360_sys_groups names (before the title's first instruction).
+  // Any360's GPU (unless --any360_gpu=false) before the title's first Vd* call; then the system calls on any360::sys,
+  // every group unless any360_sys_groups names others or none (before the title's first instruction).
   void OnPostSetup() override {
     codbo::StartAny360GraphicsIfAsked();
+    any360::host::rexglue::SetDefaultSystemGroups("all");
     any360::host::rexglue::StartSystemFromSettings(game_data_root(), user_data_root());
   }
 

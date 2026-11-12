@@ -1,20 +1,18 @@
 # Call of Duty: Black Ops: roadmap
 
-Generated on 2026-11-11 with [PROGRESS.md](PROGRESS.md). The rewrite is done when nothing of the Xbox 360 or of ReXGlue's runtime is left under the game: every system call on `any360::sys`, graphics on `any360::gfx`, Any360 as the host, and the game's code as portable C++. Steps are in working order; each lists what it still needs.
+Generated on 2026-11-12 with [PROGRESS.md](PROGRESS.md). The rewrite is done when nothing of the Xbox 360 or of ReXGlue's runtime is left under the game: every system call on `any360::sys`, graphics on `any360::gfx`, Any360 as the host, and the game's code as portable C++. Steps are in working order; each lists what it still needs.
 
 ## 1. System calls on any360::sys
 
-All 255 imports run on `any360::sys` (all eight groups, opt-in: `--any360_sys_groups=stateless,files,objects,threads,memory,xam,input,audio`; no call reaches ReXGlue's kernel in its first minute and a half, its local server's sockets on Any360's network (loopback: nothing leaves the machine)).
-
-Still to do: make it the default build (today it is opt-in), then remove the ReXGlue kernel from the link.
+All 255 imports run on `any360::sys` (all eight groups, by default (`--any360_sys_groups=none` for ReXGlue's kernel); no call reaches ReXGlue's kernel, its local server's sockets on Any360's network (loopback: nothing leaves the machine); played 10 minutes in a level).
 
 ## 2. Graphics on any360::gfx
 
-The title draws through `any360::gfx`: opt-in: `--any360_gpu=true`; the game draws its first scenes through `any360::gfx` at 60 FPS (1,700 to 1,800 draws a frame with every system call on `any360::sys`).
+The title draws through `any360::gfx`: by default (`--any360_gpu=false` for ReXGlue's GPU); menus, a campaign level and Zombies drawn through `any360::gfx` at 60 FPS, 10 minutes in a level with no GPU reset since the translator's forward jumps stay in one pass.
 
-Still to do: make it the default renderer (today ReXGlue's Xenos emulation is), then drop the emulated GPU from the build.
-
-- Check what is drawn against ReXGlue's GPU, scene by scene, beyond the first minute.
+- Models that flicker in the first seconds of a level (draws skipped while their pipelines compile in the background).
+- Short green artifacts at the start of a level, and lighting that shifts with the camera's rotation.
+- Dotted artifacts on some items (also on ReXGlue's Vulkan backend: the shared translator).
 
 GPU features `any360::gfx` does not handle yet (40 of 323; none stops this title today, each is one a title may need):
 
@@ -60,7 +58,7 @@ Order of work: symbol recovery and library recognition first (they shrink this l
 
 ## 6. This title
 
-- Play it on the full binding past its first minute and a half: the menus, a campaign level, Zombies, saves, sound, the gamepad.
+- Play the campaign past its first level and Zombies past a few rounds on the default binding: saves, sound, the gamepad.
 - Recompile `default_mp.xex`, the multiplayer executable.
 - Find the XDK and C runtime functions Any360 already has (`memcpy`, `memset`, the string functions) in this executable and bind them after a check in game.
 
