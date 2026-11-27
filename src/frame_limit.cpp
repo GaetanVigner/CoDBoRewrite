@@ -34,11 +34,11 @@ bool Plausible(uint32_t address) { return address >= 0x10000 && address < 0xE000
 uint32_t Load(const uint8_t* base, uint32_t address) {
   uint32_t v;
   std::memcpy(&v, base + address, 4);
-  return _byteswap_ulong(v);
+  return __builtin_bswap32(v);
 }
 
 void Store(uint8_t* base, uint32_t address, uint32_t value) {
-  value = _byteswap_ulong(value);
+  value = __builtin_bswap32(value);
   std::memcpy(base + address, &value, 4);
 }
 
