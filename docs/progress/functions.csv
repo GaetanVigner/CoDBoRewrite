@@ -7086,7 +7086,7 @@ address,module,kind,instructions,state,handler,file
 82333F80,code 823xxxxx,game,22,recompiled,,
 82333FD8,code 823xxxxx,game,37,recompiled,,
 82334070,code 823xxxxx,game,92,recompiled,,
-823341E0,code 823xxxxx,game,253,recompiled,,
+823341E0,code 823xxxxx,game,253,native,,frame_limit.cpp
 823345D8,code 823xxxxx,game,89,recompiled,,
 82334740,code 823xxxxx,game,53,recompiled,,
 82334818,code 823xxxxx,game,20,recompiled,,
@@ -13108,7 +13108,7 @@ address,module,kind,instructions,state,handler,file
 824B3D98,code 824xxxxx,game,32,recompiled,,
 824B3E40,code 824xxxxx,game,12,recompiled,,
 824B3E70,code 824xxxxx,game,49,recompiled,,
-824B3F38,code 824xxxxx,game,44,recompiled,,
+824B3F38,code 824xxxxx,game,44,native,D3dGpuWaitStep,xdk_natives.cpp
 824B4010,code 824xxxxx,game,20,recompiled,,
 824B4060,code 824xxxxx,game,47,recompiled,,
 824B4120,code 824xxxxx,game,21,recompiled,,

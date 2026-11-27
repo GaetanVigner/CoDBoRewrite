@@ -17,6 +17,7 @@ set(CODBO_SOURCES
     src/any360_system.cpp
     src/input_lock.cpp
     src/error_log.cpp
+    src/frame_limit.cpp
     src/xdk_natives.cpp
 )
 

@@ -1,6 +1,6 @@
 # Call of Duty: Black Ops: rewrite progress
 
-Generated on 2026-11-12 by [Any360](https://github.com/GaetanVigner/Any360)'s `tools/title_progress.py`. What is still missing, step by step: [ROADMAP.md](ROADMAP.md). Every function: [functions.csv](functions.csv). Counts: [progress.json](progress.json).
+Generated on 2026-11-27 by [Any360](https://github.com/GaetanVigner/Any360)'s `tools/title_progress.py`. What is still missing, step by step: [ROADMAP.md](ROADMAP.md). Every function: [functions.csv](functions.csv). Counts: [progress.json](progress.json).
 
 ![Progress](progress.svg)
 
@@ -11,10 +11,10 @@ Generated on 2026-11-12 by [Any360](https://github.com/GaetanVigner/Any360)'s `t
 | System calls on `any360::sys` | 255 | 255 | 100% | all eight groups, by default (`--any360_sys_groups=none` for ReXGlue's kernel); no call reaches ReXGlue's kernel, its local server's sockets on Any360's network (loopback: nothing leaves the machine); played 10 minutes in a level |
 | Graphics on `any360::gfx` (GPU features Any360 handles) | 283 | 323 | 88% | by default (`--any360_gpu=false` for ReXGlue's GPU); menus, a campaign level and Zombies drawn through `any360::gfx` at 60 FPS, 10 minutes in a level with no GPU reset since the translator's forward jumps stay in one pass |
 | Host (XEX loader, address space, threads, window, input, audio output) | 0 | 2 | 0% | ReXGlue's host runs the title; Any360 steps 13 and 14 |
-| Game functions rewritten in C++ | 1 | 18,915 | 0.01% | 0 more verified against the original in the sandbox |
+| Game functions rewritten in C++ | 3 | 18,915 | 0.02% | 0 more verified against the original in the sandbox |
 | Library functions (SDK, middleware) replaced | 0 | 0 | 0% | replaced as units, not decompiled |
 | Middleware functions (third-party physics, AI, scripting, video) | - | 0 | - | kept recompiled or relinked from the vendor's library, not rewritten |
-| Instructions of rewritten functions | 96 | 1,306,463 | 0.01% | PowerPC instructions of the original |
+| Instructions of rewritten functions | 393 | 1,306,463 | 0.03% | PowerPC instructions of the original |
 
 ## System calls
 
@@ -319,16 +319,18 @@ Every function of the executable by module (named address ranges; the rest by 1 
 |---|---|---|---|---|---|---|---|
 | code 825xxxxx | game | 3,959 | 268,324 | 0 | 0 | 3,959 | 0% |
 | code 822xxxxx | game | 3,793 | 259,828 | 0 | 0 | 3,793 | 0% |
-| code 823xxxxx | game | 4,017 | 258,898 | 1 | 0 | 4,016 | 0.02% |
-| code 824xxxxx | game | 3,923 | 258,815 | 0 | 0 | 3,923 | 0% |
+| code 823xxxxx | game | 4,017 | 258,898 | 2 | 0 | 4,015 | 0.05% |
+| code 824xxxxx | game | 3,923 | 258,815 | 1 | 0 | 3,922 | 0.03% |
 | code 821xxxxx | game | 2,610 | 226,810 | 0 | 0 | 2,610 | 0% |
 | code 826xxxxx | game | 613 | 33,788 | 0 | 0 | 613 | 0% |
 
-<details><summary>The 1 rewritten functions</summary>
+<details><summary>The 3 rewritten functions</summary>
 
 | Address | Module | Instructions | Handler | File |
 |---|---|---|---|---|
 | `82332180` | code 823xxxxx | 96 | `-` | error_log.cpp |
+| `823341E0` | code 823xxxxx | 253 | `-` | frame_limit.cpp |
+| `824B3F38` | code 824xxxxx | 44 | `D3dGpuWaitStep` | xdk_natives.cpp |
 
 </details>
 
@@ -341,7 +343,7 @@ Any360's own steps towards hosting a title without ReXGlue's runtime ([Any360 RE
 | 9 | no call reaching the runtime: every path, the raw hard drive devices, the profile defaults on `any360::sys` | done (Crackdown; the host stays ReXGlue's until step 13) |
 | 10 | a second title (The Simpsons Game) on the full system binding | done (all groups, levels, saves, sound, gamepad) |
 | 11 | third and fourth titles (Test Drive Unlimited, Sonic 06) | partial: Test Drive Unlimited boots to its title screen with all eight groups on `any360::sys` and no call reaching the runtime; gameplay, saves and sound not checked yet; Sonic 06 not started |
-| 12 | paths no title took yet: `XMA*` decoding, STFS packages, several users, guide UIs, Live offline, xbdm | partial: 602 of 2,914 exports native with scenario tests, none of the 2,294 reference stubs sorted |
+| 12 | paths no title took yet: `XMA*` decoding, STFS packages, several users, guide UIs, Live offline, xbdm | partial: 850 of 2,914 exports native with scenario tests; the reference stubs sorted ([docs/SYS_STUBS.md](https://github.com/GaetanVigner/Any360/blob/main/docs/SYS_STUBS.md)): none left to implement, all 114 Xenia stubs too answered natively (avatars, media, profile and user, content, information, Kinect, settings and others, guide screens, modules, input, network and notifications, the SMC and the last ones) (2 object and module calls, 10 content, network, callback and thread look-up calls, 9 language, memory, Xapi, IPTV and LZX decompression calls, 24 cryptography and key calls, 14 Win32 forms, 19 XAM information calls, 11 kernel calls, 16 guide and Kinect calls and 17 profile calls done), 255 debug only, 1,799 never seen |
 | 13 | Any360's own host: XEX loader, address space, threads, guest dispatch, MMIO, devices | not started |
 | 14 | the platform layer: window, input, audio, presenter on Windows and Linux (Steam Deck) | partial: SDL3 audio output only |
 | 15 | graphics through `any360::gfx` only, no `rexgpu-xenos` | partial: three titles draw through `any360::gfx`, the GPU session's plan in [docs/GFX.md](https://github.com/GaetanVigner/Any360/blob/main/docs/GFX.md) |

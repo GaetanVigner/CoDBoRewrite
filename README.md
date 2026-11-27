@@ -1,5 +1,24 @@
 # Call of Duty: Black Ops Rewrite
 
+> [!IMPORTANT]
+> ## Benchmark: Any360 against ReXGlue (2026-11-27, uncapped)
+>
+> | | **Any360** | **ReXGlue** | **Any360 vs ReXGlue** | **Rank test z** |
+> |---|---:|---:|---:|---:|
+> | **Average FPS** (mean of periods; median) | **97.3** (81.7) | **134.1** (149.6) | **-27%** | -3.97 |
+> | **10% low FPS** (mean; median) | **66.6** (75.3) | **109.7** (153.4) | **-39%** | -3.63 |
+> | **1% low FPS** (mean; median) | **47.6** (30.2) | **70.2** (17.5) | no difference | +1.33 |
+> | **Worst stall a launch** (1% low; slowest frame) | 18.1 FPS; 186 ms | 13.7 FPS; 76 ms | higher 1% low | +2.61 |
+> | **Private memory** (mean; max) | **4,491 MB**; 5,350 MB | **4,126 MB**; 4,534 MB | **+9%** | |
+>
+> Five launches a variant, alternating, frame rate uncapped on both (the game's `com_maxfps` and `r_vsync` off with
+> `--codbo_max_fps=0 --codbo_r_vsync=0`, 1000 vertical blanks a second, no present vsync; no variant on a cap).
+> Route: New Game to the first level's scripted bar scene (Operation 40), measured from 100 s to 230 s after launch.
+> ReXGlue = `--any360_gpu=false --any360_sys_groups=input --any360_xdk_natives=false` (its kernel and D3D12 GPU; Any360's
+> input only, so the scripted route reaches the game). Any360 [81b3a4b](https://github.com/GaetanVigner/Any360/commit/81b3a4b).
+> AMD Ryzen 7 7800X3D (game on 8 cores), NVIDIA GeForce RTX 5070 Ti, 32 GB, Windows 11, 720p render.
+> Raw logs and method: [docs/perf/2026-11-27-any360-vs-rexglue](docs/perf/2026-11-27-any360-vs-rexglue/NOTES.md).
+
 **Call of Duty: Black Ops (Xbox 360, 2010), statically recompiled to native PC code and rewritten, step by step, onto [Any360](https://github.com/GaetanVigner/Any360).** It starts from a recompilation of the campaign and Zombies executable with ReXGlue v0.10.0, built directly on Any360 from its first day: the fifth title the toolkit runs, and the first ported with nothing written for it in Any360 but the system calls no title before it used.
 
 **No game data and no game binaries are here.** You need your own copy of the game (the USA/Europe disc, title 41560855); the recompiled C++ is generated on your machine from your disc's `default.xex`.
@@ -14,9 +33,9 @@
 | **System calls** | 255 of 255 on `any360::sys` |
 | **Graphics** | `any360::gfx`, a Vulkan renderer handling 283 of 323 Xbox 360 GPU features |
 | **Host** | ReXGlue's loader, threads and window; Any360's own host is not started |
-| **Game code** | 1 of 18,915 functions rewritten in C++ (0.01%) |
+| **Game code** | 3 of 18,915 functions rewritten in C++ (0.02%) |
 
-Updated 2026-11-12. Every system call, module and rewritten function: [PROGRESS.md](docs/progress/PROGRESS.md). What is missing, step by step: [ROADMAP.md](docs/progress/ROADMAP.md). Function by function: [functions.csv](docs/progress/functions.csv).
+Updated 2026-11-27. Every system call, module and rewritten function: [PROGRESS.md](docs/progress/PROGRESS.md). What is missing, step by step: [ROADMAP.md](docs/progress/ROADMAP.md). Function by function: [functions.csv](docs/progress/functions.csv).
 <!-- progress:end -->
 
 ## What this is

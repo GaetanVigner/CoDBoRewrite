@@ -1,0 +1,12 @@
+=== --vsync=false --any360_gpu_vblank_hz=1000 --codbo_max_fps=0 --codbo_r_vsync=0 --any360_gpu_profile=profile.txt --any360_input_script="14:start,18:start,22:start,26:start,32:start" (codbo_009.log)
+=== --vsync=false --any360_gpu_vblank_hz=1000 --codbo_max_fps=0 --codbo_r_vsync=0 --any360_gpu_profile=profile.txt --any360_input_script="14:start,18:start,22:start,26:start,32:start" --any360_gpu=false --any360_sys_groups=input --any360_xdk_natives=false (codbo_010.log)
+=== --vsync=false --any360_gpu_vblank_hz=1000 --codbo_max_fps=0 --codbo_r_vsync=0 --any360_gpu_profile=profile.txt --any360_input_script="14:start,18:start,22:start,26:start,32:start" (codbo_011.log)
+=== --vsync=false --any360_gpu_vblank_hz=1000 --codbo_max_fps=0 --codbo_r_vsync=0 --any360_gpu_profile=profile.txt --any360_input_script="14:start,18:start,22:start,26:start,32:start" --any360_gpu=false --any360_sys_groups=input --any360_xdk_natives=false (codbo_012.log)
+=== --vsync=false --any360_gpu_vblank_hz=1000 --codbo_max_fps=0 --codbo_r_vsync=0 --any360_gpu_profile=profile.txt --any360_input_script="14:start,18:start,22:start,26:start,32:start" (codbo_013.log)
+=== --vsync=false --any360_gpu_vblank_hz=1000 --codbo_max_fps=0 --codbo_r_vsync=0 --any360_gpu_profile=profile.txt --any360_input_script="14:start,18:start,22:start,26:start,32:start" --any360_gpu=false --any360_sys_groups=input --any360_xdk_natives=false (codbo_014.log)
+=== --vsync=false --any360_gpu_vblank_hz=1000 --codbo_max_fps=0 --codbo_r_vsync=0 --any360_gpu_profile=profile.txt --any360_input_script="14:start,18:start,22:start,26:start,32:start" (codbo_015.log)
+=== --vsync=false --any360_gpu_vblank_hz=1000 --codbo_max_fps=0 --codbo_r_vsync=0 --any360_gpu_profile=profile.txt --any360_input_script="14:start,18:start,22:start,26:start,32:start" --any360_gpu=false --any360_sys_groups=input --any360_xdk_natives=false (codbo_016.log)
+=== --vsync=false --any360_gpu_vblank_hz=1000 --codbo_max_fps=0 --codbo_r_vsync=0 --any360_gpu_profile=profile.txt --any360_input_script="14:start,18:start,22:start,26:start,32:start" (codbo_017.log)
+=== --vsync=false --any360_gpu_vblank_hz=1000 --codbo_max_fps=0 --codbo_r_vsync=0 --any360_gpu_profile=profile.txt --any360_input_script="14:start,18:start,22:start,26:start,32:start" --any360_gpu=false --any360_sys_groups=input --any360_xdk_natives=false (codbo_018.log)
+
+[exited with code 0]
