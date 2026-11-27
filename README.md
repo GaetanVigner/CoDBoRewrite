@@ -3,20 +3,23 @@
 > [!IMPORTANT]
 > ## Benchmark: Any360 against ReXGlue (2026-11-27, uncapped)
 >
+> Fixed scene: Operation 40, the player standing in the bar after its scripted scene (from 185 s to 230 s after launch).
+>
 > | | **Any360** | **ReXGlue** | **Any360 vs ReXGlue** | **Rank test z** |
 > |---|---:|---:|---:|---:|
-> | **Average FPS** (mean of periods; median) | **97.3** (81.7) | **134.1** (149.6) | **-27%** | -3.97 |
-> | **10% low FPS** (mean; median) | **66.6** (75.3) | **109.7** (153.4) | **-39%** | -3.63 |
-> | **1% low FPS** (mean; median) | **47.6** (30.2) | **70.2** (17.5) | no difference | +1.33 |
-> | **Worst stall a launch** (1% low; slowest frame) | 18.1 FPS; 186 ms | 13.7 FPS; 76 ms | higher 1% low | +2.61 |
-> | **Private memory** (mean; max) | **4,491 MB**; 5,350 MB | **4,126 MB**; 4,534 MB | **+9%** | |
+> | **Average FPS** (mean of periods; median of periods) | **182.3** (187.9) | **204.2** (204.8) | **-11%** | -5.80 |
+> | **10% low FPS** (mean; median of periods) | **123.2** (125.6) | **178.0** (178.2) | **-31%** | -5.80 |
+> | **1% low FPS** (mean; median of periods) | **90.9** (92.1) | **160.2** (160.6) | **-43%** | -5.80 |
+> | **Private memory** (mean; max) | **3,651 MB**; 3,701 MB | **3,756 MB**; 3,976 MB | **-3%** | |
 >
+> With the scripted bar scene included (from 100 s): Any360 112.4 / 77.2 / 54.8 FPS (average / 10% / 1% low), 4,196 MB;
+> ReXGlue 144.2 / 118.5 / 77.1 FPS, 3,734 MB (z -3.62, -3.27, +1.36: the 1% lows do not differ).
 > Five launches a variant, alternating, frame rate uncapped on both (the game's `com_maxfps` and `r_vsync` off with
-> `--codbo_max_fps=0 --codbo_r_vsync=0`, 1000 vertical blanks a second, no present vsync; no variant on a cap).
-> Route: New Game to the first level's scripted bar scene (Operation 40), measured from 100 s to 230 s after launch.
-> ReXGlue = `--any360_gpu=false --any360_sys_groups=input --any360_xdk_natives=false` (its kernel and D3D12 GPU; Any360's
-> input only, so the scripted route reaches the game). Any360 [81b3a4b](https://github.com/GaetanVigner/Any360/commit/81b3a4b).
-> AMD Ryzen 7 7800X3D (game on 8 cores), NVIDIA GeForce RTX 5070 Ti, 32 GB, Windows 11, 720p render.
+> `--codbo_max_fps=0 --codbo_r_vsync=0`, 1000 vertical blanks a second, no present vsync; no variant on a cap), no
+> profiler on either. Route: New Game to the first level (`--any360_input_script`). ReXGlue = `--any360_gpu=false
+> --any360_sys_groups=input --any360_xdk_natives=false` (its kernel and D3D12 GPU; Any360's input only, so the scripted
+> route reaches the game). Any360 [81b3a4b](https://github.com/GaetanVigner/Any360/commit/81b3a4b).
+> AMD Ryzen 7 7800X3D (game on logical processors 0-7), NVIDIA GeForce RTX 5070 Ti, 32 GB, Windows 11, 720p render.
 > Raw logs and method: [docs/perf/2026-11-27-any360-vs-rexglue](docs/perf/2026-11-27-any360-vs-rexglue/NOTES.md).
 
 **Call of Duty: Black Ops (Xbox 360, 2010), statically recompiled to native PC code and rewritten, step by step, onto [Any360](https://github.com/GaetanVigner/Any360).** It starts from a recompilation of the campaign and Zombies executable with ReXGlue v0.10.0, built directly on Any360 from its first day: the fifth title the toolkit runs, and the first ported with nothing written for it in Any360 but the system calls no title before it used.

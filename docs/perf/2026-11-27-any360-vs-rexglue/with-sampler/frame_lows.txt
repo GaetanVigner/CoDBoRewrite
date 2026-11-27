@@ -1,0 +1,17 @@
+--vsync=false --any360_gpu_vblank_hz=1000 --codbo_max_fps=0 --codbo_r_vsync=0 --any360_gpu_profile=profile.txt: 5 launches
+  codbo_009.log: dip 1% low 19 FPS, slowest 54.4 ms, 49 over 16.7 ms, texture loading up to 0.00 ms a frame; steady FPS 44-159
+  codbo_011.log: dip 1% low 17 FPS, slowest 72.0 ms, 94 over 16.7 ms, texture loading up to 0.00 ms a frame; steady FPS 42-170
+  codbo_013.log: dip 1% low 18 FPS, slowest 280.4 ms, 60 over 16.7 ms, texture loading up to 0.00 ms a frame; steady FPS 46-159
+  codbo_015.log: dip 1% low 18 FPS, slowest 285.8 ms, 73 over 16.7 ms, texture loading up to 0.00 ms a frame; steady FPS 43-150
+  codbo_017.log: dip 1% low 18 FPS, slowest 237.1 ms, 65 over 16.7 ms, texture loading up to 0.00 ms a frame; steady FPS 44-160
+  steady (60 periods): FPS mean 97.3 (median 81.7, min 42.4), 10% low mean 66.6 (median 75.3, min 21.4), 1% low mean 47.6 (median 30.2, min 18.8); process private memory mean 4491 MB, max 5350 MB
+  dips (5): 1% low mean 18.1, slowest frame mean 185.9 ms, over 16.7 ms mean 68.2, texture loading mean 0.00 ms a frame
+--vsync=false --any360_gpu_vblank_hz=1000 --codbo_max_fps=0 --codbo_r_vsync=0 --any360_gpu_profile=profile.txt --any360_gpu=false --any360_sys_groups=input --any360_xdk_natives=false: 5 launches
+  codbo_010.log: dip 1% low 14 FPS, slowest 73.2 ms, 87 over 16.7 ms, texture loading up to 0.00 ms a frame; steady FPS 34-207
+  codbo_012.log: dip 1% low 14 FPS, slowest 75.3 ms, 86 over 16.7 ms, texture loading up to 0.00 ms a frame; steady FPS 34-210
+  codbo_014.log: dip 1% low 14 FPS, slowest 78.3 ms, 86 over 16.7 ms, texture loading up to 0.00 ms a frame; steady FPS 36-196
+  codbo_016.log: dip 1% low 14 FPS, slowest 75.3 ms, 93 over 16.7 ms, texture loading up to 0.00 ms a frame; steady FPS 32-199
+  codbo_018.log: dip 1% low 14 FPS, slowest 76.4 ms, 89 over 16.7 ms, texture loading up to 0.00 ms a frame; steady FPS 35-210
+  steady (125 periods): FPS mean 134.1 (median 149.6, min 32.2), 10% low mean 109.7 (median 153.4, min 16.0), 1% low mean 70.2 (median 17.5, min 14.2); process private memory mean 4126 MB, max 4534 MB
+  dips (5): 1% low mean 13.7, slowest frame mean 75.7 ms, over 16.7 ms mean 88.2, texture loading mean 0.00 ms a frame
+--vsync=false --any360_gpu_vblank_hz=1000 --codbo_max_fps=0 --codbo_r_vsync=0 --any360_gpu_profile=profile.txt against --vsync=false --any360_gpu_vblank_hz=1000 --codbo_max_fps=0 --codbo_r_vsync=0 --any360_gpu_profile=profile.txt --any360_gpu=false --any360_sys_groups=input --any360_xdk_natives=false: steady fps z -3.97, p10 z -3.63, p1 z +1.33; dips 1% low z +2.61, slowest z +0.52
