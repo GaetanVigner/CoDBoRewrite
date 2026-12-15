@@ -1,6 +1,6 @@
 # Call of Duty: Black Ops: rewrite progress
 
-Generated on 2026-11-27 by [Any360](https://github.com/GaetanVigner/Any360)'s `tools/title_progress.py`. What is still missing, step by step: [ROADMAP.md](ROADMAP.md). Every function: [functions.csv](functions.csv). Counts: [progress.json](progress.json).
+Generated on 2026-12-15 by [Any360](https://github.com/GaetanVigner/Any360)'s `tools/title_progress.py`. Built and tested with Any360 0.1.808 (846d19f5). What is still missing, step by step: [ROADMAP.md](ROADMAP.md). Every function: [functions.csv](functions.csv). Counts: [progress.json](progress.json).
 
 ![Progress](progress.svg)
 
@@ -9,12 +9,12 @@ Generated on 2026-11-27 by [Any360](https://github.com/GaetanVigner/Any360)'s `t
 | Axis | Done | Of | Share | Notes |
 |---|---|---|---|---|
 | System calls on `any360::sys` | 255 | 255 | 100% | all eight groups, by default (`--any360_sys_groups=none` for ReXGlue's kernel); no call reaches ReXGlue's kernel, its local server's sockets on Any360's network (loopback: nothing leaves the machine); played 10 minutes in a level |
-| Graphics on `any360::gfx` (GPU features Any360 handles) | 283 | 323 | 88% | by default (`--any360_gpu=false` for ReXGlue's GPU); menus, a campaign level and Zombies drawn through `any360::gfx` at 60 FPS, 10 minutes in a level with no GPU reset since the translator's forward jumps stay in one pass |
+| Graphics on `any360::gfx` (GPU features Any360 handles) | 285 | 285 | 100% | by default (`--any360_gpu=false` for ReXGlue's GPU); menus, a campaign level and Zombies drawn through `any360::gfx` at 60 FPS, 10 minutes in a level with no GPU reset since the translator's forward jumps stay in one pass |
 | Host (XEX loader, address space, threads, window, input, audio output) | 0 | 2 | 0% | ReXGlue's host runs the title; Any360 steps 13 and 14 |
-| Game functions rewritten in C++ | 3 | 18,915 | 0.02% | 0 more verified against the original in the sandbox |
-| Library functions (SDK, middleware) replaced | 0 | 0 | 0% | replaced as units, not decompiled |
+| Game functions rewritten in C++ | 1 | 16,522 | 0.01% | 0 more verified against the original in the sandbox |
+| Library functions (SDK, middleware) replaced | 0 | 2,393 | 0% | replaced as units, not decompiled |
 | Middleware functions (third-party physics, AI, scripting, video) | - | 0 | - | kept recompiled or relinked from the vendor's library, not rewritten |
-| Instructions of rewritten functions | 393 | 1,306,463 | 0.03% | PowerPC instructions of the original |
+| Instructions of rewritten functions | 96 | 1,306,463 | 0.01% | PowerPC instructions of the original |
 
 ## System calls
 
@@ -300,16 +300,16 @@ What `any360::gfx` handles of the Xbox 360 GPU (the same for every title; a titl
 
 | Family | Native | Not yet | Total |
 |---|---|---|---|
-| command processor | 43 | 7 | 50 |
-| primitive types | 11 | 8 | 19 |
-| render features | 54 | 1 | 55 |
+| command processor | 43 | 0 | 43 |
+| primitive types | 11 | 0 | 11 |
+| render features | 55 | 0 | 55 |
 | render target formats | 14 | 0 | 14 |
 | shader ALU scalar | 50 | 0 | 50 |
 | shader ALU vector | 30 | 0 | 30 |
 | shader control flow | 16 | 0 | 16 |
 | shader fetch | 9 | 0 | 9 |
-| texture formats | 41 | 23 | 64 |
-| vertex formats | 15 | 1 | 16 |
+| texture formats | 42 | 0 | 42 |
+| vertex formats | 15 | 0 | 15 |
 
 ## Game code
 
@@ -317,20 +317,24 @@ Every function of the executable by module (named address ranges; the rest by 1 
 
 | Module | Kind | Functions | Instructions | Native | Verified | Still recompiled | Native share |
 |---|---|---|---|---|---|---|---|
-| code 825xxxxx | game | 3,959 | 268,324 | 0 | 0 | 3,959 | 0% |
 | code 822xxxxx | game | 3,793 | 259,828 | 0 | 0 | 3,793 | 0% |
-| code 823xxxxx | game | 4,017 | 258,898 | 2 | 0 | 4,015 | 0.05% |
-| code 824xxxxx | game | 3,923 | 258,815 | 1 | 0 | 3,922 | 0.03% |
+| code 823xxxxx | game | 4,017 | 258,898 | 1 | 0 | 4,016 | 0.02% |
+| code 825xxxxx | game | 3,315 | 229,370 | 0 | 0 | 3,315 | 0% |
 | code 821xxxxx | game | 2,610 | 226,810 | 0 | 0 | 2,610 | 0% |
-| code 826xxxxx | game | 613 | 33,788 | 0 | 0 | 613 | 0% |
+| code 824xxxxx | game | 2,361 | 169,179 | 0 | 0 | 2,361 | 0% |
+| XDK audio (XAudio, XMA) | library | 668 | 37,373 | 0 | 0 | 668 | 0% |
+| XDK D3D runtime | library | 564 | 32,844 | 0 | 0 | 564 | 0% |
+| XAPI (Win32 layer over the kernel and XAM) | library | 388 | 23,799 | 0 | 0 | 388 | 0% |
+| C runtime (CRT) | library | 359 | 23,360 | 0 | 0 | 359 | 0% |
+| code 826xxxxx | game | 426 | 21,756 | 0 | 0 | 426 | 0% |
+| XDK D3DX and XGraphics (shader compiler) | library | 272 | 13,890 | 0 | 0 | 272 | 0% |
+| XDK Xbox Live and voice (XOnline, XHV) | library | 142 | 9,356 | 0 | 0 | 142 | 0% |
 
-<details><summary>The 3 rewritten functions</summary>
+<details><summary>The 1 rewritten functions</summary>
 
 | Address | Module | Instructions | Handler | File |
 |---|---|---|---|---|
 | `82332180` | code 823xxxxx | 96 | `-` | error_log.cpp |
-| `823341E0` | code 823xxxxx | 253 | `-` | frame_limit.cpp |
-| `824B3F38` | code 824xxxxx | 44 | `D3dGpuWaitStep` | xdk_natives.cpp |
 
 </details>
 

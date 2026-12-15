@@ -1,6 +1,7 @@
 {
  "title": "Call of Duty: Black Ops",
- "date": "2026-11-27",
+ "date": "2026-12-15",
+ "any360": "0.1.808 (846d19f5)",
  "system_calls": {
   "total": 255,
   "any360": 255,
@@ -10,29 +11,29 @@
   "missing": 0
  },
  "gpu_units": {
-  "total": 323,
-  "native": 283,
+  "total": 285,
+  "native": 285,
   "bound": true
  },
  "functions": {
   "total": 18915,
-  "native": 3,
+  "native": 1,
   "verified": 0,
-  "library": 0,
+  "library": 2393,
   "middleware": 0,
-  "recompiled": 18912
+  "recompiled": 16521
  },
  "game_functions": {
-  "total": 18915,
-  "native": 3,
+  "total": 16522,
+  "native": 1,
   "verified": 0
  },
  "instructions": {
   "total": 1306463,
-  "native": 393,
+  "native": 96,
   "verified": 0,
-  "library": 0,
+  "library": 140622,
   "middleware": 0,
-  "recompiled": 1306070
+  "recompiled": 1165745
  }
 }
