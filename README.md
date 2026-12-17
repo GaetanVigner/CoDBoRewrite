@@ -1,3 +1,7 @@
+<!-- title_readme:icon begin 9c0aa1f1 -->
+<img src="docs/icon.png" alt="Call of Duty: Black Ops icon" width="128" height="128" align="right"/>
+
+<!-- title_readme:icon end -->
 <!-- title_readme:header begin 6a55b32d -->
 # Call of Duty: Black Ops (Xbox 360) — native PC recompilation (static recomp) on Any360
 
