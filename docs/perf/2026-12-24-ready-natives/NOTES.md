@@ -55,8 +55,8 @@ diagnostics.
 | after | 63.2 (70.4) | 45.4 | 23.5 | 4,381 | 99 | 53 | 0.16 |
 
 Rank test, before against after: FPS z +1.30, 10% low +0.82, 1% low +1.18; dips' 1% low +0.73, slowest frame -0.52;
-CPU -0.41, GPU +0.59. The after build is lower on every FPS figure (and FPS per GPU%, z +1.59), but no difference
-is beyond the launches' spread (|z| > 2), and the two builds' periods are unequal in number and in place on the route. The series is thin: 90 s of route1 leaves 6 (before)
+CPU -0.41, GPU +0.59. No difference is beyond the launches' spread (|z| > 2). The means above mix periods that are
+unequal in number and in place on the route, and two launches disturbed from outside (below): not a measure of the builds. The series is thin: 90 s of route1 leaves 6 (before)
 and 9 (after) clean periods over five launches, none in one launch of each build, with steady FPS from 18 to 99
 depending on where on the route the period falls, and the four processors are saturated on both builds. Resolving a few percent takes a longer window of the route or more launches.
 
