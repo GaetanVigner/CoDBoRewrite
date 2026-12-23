@@ -108,6 +108,46 @@ ANY360_XDK_BIND(824A8B58, D3dState<xs::Field<xf::kWrap3>>)
 ANY360_XDK_BIND(824A8B80, D3dState<xs::Field<xf::kWrap4>>)
 ANY360_XDK_BIND(824A8BA8, D3dState<xs::Field<xf::kWrap5>>)
 ANY360_XDK_BIND(824A8BD0, D3dState<xs::Field<xf::kWrap6>>)
+
+// The render state, HiZ and sampler getters, recognised by body against Crackdown's (tools/native_recognise.py: the same
+// instructions, or the same with fields moved as the two layouts name them); each reads only fields CoD's layout has.
+ANY360_XDK_BIND(824A7C38, D3dState<xs::GetRenderState<::any360::xdk::D3dRenderStateRead::kCullMode>>)  // D3DDevice_GetRenderState_CullMode
+ANY360_XDK_BIND(824A7C68, D3dState<xs::Field<xf::kGetFillMode>>)  // D3DDevice_GetRenderState_FillMode
+ANY360_XDK_BIND(824A7CA0, D3dState<xs::GetRenderState<::any360::xdk::D3dRenderStateRead::kAlphaTestEnable>>)  // D3DDevice_GetRenderState_AlphaTestEnable
+ANY360_XDK_BIND(824A7D30, D3dState<xs::GetRenderState<::any360::xdk::D3dRenderStateRead::kBlendEnable>>)  // D3DDevice_GetRenderState_AlphaBlendEnable
+ANY360_XDK_BIND(824A7DC0, D3dState<xs::Field<xf::kGetBlendOp>>)  // D3DDevice_GetRenderState_BlendOp
+ANY360_XDK_BIND(824A7E50, D3dState<xs::GetRenderState<::any360::xdk::D3dRenderStateRead::kSrcBlend>>)  // D3DDevice_GetRenderState_SrcBlend
+ANY360_XDK_BIND(824A7EE0, D3dState<xs::GetRenderState<::any360::xdk::D3dRenderStateRead::kDestBlend>>)  // D3DDevice_GetRenderState_DestBlend
+ANY360_XDK_BIND(824A7F50, D3dState<xs::Field<xf::kGetBlendOpAlpha>>)  // D3DDevice_GetRenderState_BlendOpAlpha
+ANY360_XDK_BIND(824A8158, D3dState<xs::GetRenderState<::any360::xdk::D3dRenderStateRead::kAlphaFunc>>)  // D3DDevice_GetRenderState_AlphaFunc
+ANY360_XDK_BIND(824A83A0, D3dState<xs::GetRenderState<::any360::xdk::D3dRenderStateRead::kZWriteEnable>>)  // D3DDevice_GetRenderState_ZWriteEnable
+ANY360_XDK_BIND(824A83D8, D3dState<xs::Field<xf::kGetZFunc>>)  // D3DDevice_GetRenderState_ZFunc
+ANY360_XDK_BIND(824A8450, D3dState<xs::Field<xf::kGetTwoSidedStencilMode>>)  // D3DDevice_GetRenderState_TwoSidedStencilMode
+ANY360_XDK_BIND(824A8480, D3dState<xs::Field<xf::kGetStencilFunc>>)  // D3DDevice_GetRenderState_StencilFunc
+ANY360_XDK_BIND(824A84B8, D3dState<xs::Field<xf::kGetStencilFail>>)  // D3DDevice_GetRenderState_StencilFail
+ANY360_XDK_BIND(824A84F0, D3dState<xs::Field<xf::kGetStencilZFail>>)  // D3DDevice_GetRenderState_StencilZFail
+ANY360_XDK_BIND(824A8520, D3dState<xs::Field<xf::kGetStencilPass>>)  // D3DDevice_GetRenderState_StencilPass
+ANY360_XDK_BIND(824A8550, D3dState<xs::Field<xf::kGetCcwStencilFunc>>)  // D3DDevice_GetRenderState_CCW_StencilFunc
+ANY360_XDK_BIND(824A8588, D3dState<xs::Field<xf::kGetCcwStencilFail>>)  // D3DDevice_GetRenderState_CCW_StencilFail
+ANY360_XDK_BIND(824A85C0, D3dState<xs::Field<xf::kGetCcwStencilZFail>>)  // D3DDevice_GetRenderState_CCW_StencilZFail
+ANY360_XDK_BIND(824A85F0, D3dState<xs::Field<xf::kGetCcwStencilPass>>)  // D3DDevice_GetRenderState_CCW_StencilPass
+ANY360_XDK_BIND(824A88B0, D3dState<xs::Field<xf::kGetMultiSampleAntiAlias>>)  // D3DDevice_GetRenderState_MultiSampleAntiAlias
+ANY360_XDK_BIND(824A8D58, D3dState<xs::Field<xf::kGetWrap1>>)  // D3DDevice_GetRenderState_Wrap1
+ANY360_XDK_BIND(824A8D68, D3dState<xs::Field<xf::kGetWrap2>>)  // D3DDevice_GetRenderState_Wrap2
+ANY360_XDK_BIND(824A8D78, D3dState<xs::Field<xf::kGetWrap3>>)  // D3DDevice_GetRenderState_Wrap3
+ANY360_XDK_BIND(824A8D98, D3dState<xs::Field<xf::kGetWrap5>>)  // D3DDevice_GetRenderState_Wrap5
+ANY360_XDK_BIND(824A8DB8, D3dState<xs::Field<xf::kGetWrap7>>)  // D3DDevice_GetRenderState_Wrap7
+ANY360_XDK_BIND(824A91F8, D3dState<xs::Field<xf::kGetPrimitiveResetEnable>>)  // D3DDevice_GetRenderState_PrimitiveResetEnable
+ANY360_XDK_BIND(824A9250, D3dState<xs::Field<xf::kGetAlphaToMaskEnable>>)  // D3DDevice_GetRenderState_AlphaToMaskEnable
+ANY360_XDK_BIND(824A93F8, D3dState<xs::Field<xf::kGetHiZControlBit3>>)  // D3D_GetHiZControlBit3
+ANY360_XDK_BIND(824A9428, D3dState<xs::Field<xf::kGetHiZControlBit2>>)  // D3D_GetHiZControlBit2
+ANY360_XDK_BIND(824A9458, D3dState<xs::Field<xf::kGetHiZControlBit5>>)  // D3D_GetHiZControlBit5
+ANY360_XDK_BIND(824A9968, D3dState<xs::Field<xf::kGetMaxAnisotropy>>)  // D3DDevice_GetSamplerState_MaxAnisotropy
+ANY360_XDK_BIND(824A9B30, D3dState<xs::Field<xf::kGetMaxMipLevel>>)  // D3DDevice_GetSamplerState_MaxMipLevel
+
+// XAudio's XMA submit (xdk::XAudioXmaSubmit): the same instructions as Split/Second's; no stack slot kept (Any360's
+// xdk_xaudio_xma_builds_tests: codbo 8253C0B0 kNone).
+ANY360_XDK_BIND_XAUDIO_XMA_SUBMIT(8253C0B0, kNone)
 ANY360_XDK_BIND(824A93D8, D3dState<xs::Field<xf::kHiZControlBit3>>)
 ANY360_XDK_BIND(824A9408, D3dState<xs::Field<xf::kHiZControlBit2>>)
 ANY360_XDK_BIND(824A9438, D3dState<xs::Field<xf::kHiZControlBit5>>)
