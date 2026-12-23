@@ -20,7 +20,17 @@ Untimed, minimized, route1 replay, 150 s, `--any360_xdk_verify=true --any360_xdk
 memcpy: 1,328 of 120.3 M calls different, every logged one a 14,864-byte copy from 83F00200 / 83EF19C0 onto a game
 thread's stack. Cause suspected (the source rewritten by another thread between the two copies), not proven; Any360's
 unit test of this build's memcpy (601,587 calls, these sizes and alignments) gives 0 different. memcpy stays unbound
-until an in-game verify with the verify mode's "source rewritten meanwhile" count (Any360 0.1.1204).
+until an in-game verify with the verify mode's "source rewritten meanwhile" count (Any360 0.1.1204). Verify 1 also counts 8,776 memcpy
+calls different at first and the same when run again (another thread wrote meanwhile), which points the same way.
+
+The D3D self-test did not finish in either run: it works in slices beside the game and the 150 s ended on its 8th
+case (verify 1: up to Resource AddRef) and its 6th (verify 2), so it reported nothing. The earlier natives' 10 cases
+passed it on 2026-12-03 (0 different, archived in Any360's docs/perf/archive/2026-12-03-codbo-d3d-selftest);
+the dirty words, the setters, the getters and CreateTexture have no self-test result here, only the verify mode's.
+
+Bound and not called on the route in either run: wcslen (825FD628) and mbtowc (82609B58). Not compared by the verify
+mode, which does not cover them: AddRef, Release and the shaders' link (their 2026-12-03 self-test result stands). The
+38 setters and 33 getters are counted together (render state, D3D state field), not address by address.
 
 Calls per native (verify 1, then 2): dirty words 6.88 M / 1.16 M, character class 1.83 M / 864 k, memset 2.05 M / 426 k,
 D3D state field 1.82 M / 387 k, render state 1.36 M / 241 k, XMA submit - / 225 k, pow 876 k / 151 k, _get_exp 810 k /
@@ -45,7 +55,8 @@ diagnostics.
 | after | 63.2 (70.4) | 45.4 | 23.5 | 4,381 | 99 | 53 | 0.16 |
 
 Rank test, before against after: FPS z +1.30, 10% low +0.82, 1% low +1.18; dips' 1% low +0.73, slowest frame -0.52;
-CPU -0.41, GPU +0.59. No difference beyond the launches' spread. The series is thin: 90 s of route1 leaves 6 (before)
+CPU -0.41, GPU +0.59. The after build is lower on every FPS figure (and FPS per GPU%, z +1.59), but no difference
+is beyond the launches' spread (|z| > 2), and the two builds' periods are unequal in number and in place on the route. The series is thin: 90 s of route1 leaves 6 (before)
 and 9 (after) clean periods over five launches, none in one launch of each build, with steady FPS from 18 to 99
 depending on where on the route the period falls, and the four processors are saturated on both builds. Resolving a few percent takes a longer window of the route or more launches.
 
