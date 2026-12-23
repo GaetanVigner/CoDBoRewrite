@@ -60,4 +60,15 @@ is beyond the launches' spread (|z| > 2), and the two builds' periods are unequa
 and 9 (after) clean periods over five launches, none in one launch of each build, with steady FPS from 18 to 99
 depending on where on the route the period falls, and the four processors are saturated on both builds. Resolving a few percent takes a longer window of the route or more launches.
 
+Read second by second (fn-handler, 2026-12-24): launches 1 and 2 (before_01, after_02) were disturbed by a process
+outside the game, cause unknown, from about 00:10:25 to 00:12:13, both builds at 16-23 FPS then. On the same clean
+seconds of the route in launches 3-10 (46-52 s), before 98.5 FPS, after 97.8. The gap in the table above comes mostly
+from where each build's clean periods fall, not from the builds. A rerun on the 150 s bar scene, the same seconds
+compared in both builds, the five busiest processes logged every 10 s, disturbed launches replaced, and a profile of
+each build is required before a release.
+
+The self-test of AddRef, Release and the shaders' link (2026-12-03): each ran CoD's own function (sub_824A4810,
+sub_824A5638, sub_824B2D88, the link with its r3-r6 arguments) against the native, 3,000 calls on generated inputs on a
+copy of CoD's device in game, 0 different. The native link has changed since only by the fix that run made (9c885894).
+
 Scratch paths are replaced by `userdata` and `C:/Users/<user>`.
