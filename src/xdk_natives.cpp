@@ -5,33 +5,23 @@
 #include <bit>
 #include <cstring>
 
-#include <rex/cvar.h>
-
 #include "any360/host/d3d_cases.h"
 #include "any360/host/d3d_draw.h"
 #include "any360/host/d3d_selftest.h"
 #include "any360/host/xdk_natives.h"
 #include "d3d_layout.h"
 
-REXCVAR_DEFINE_BOOL(codbo_xdk_natives_unchecked, false, "Game",
-                    "The XDK natives bound here and not checked in this title's game yet (the D3D self-test and an "
-                    "in-game run, 0 different): off, their functions' own code runs");
-
 // The D3D device layout of this title's runtime (src/d3d_layout.h, generated from Any360's titles/codbo/d3d_layout.json),
 // set before the title's first D3D call.
 [[maybe_unused]] static const bool kD3dLayoutSet =
     (::any360::host::rexglue::xdk::SetD3dLayout(codbo_d3d::kLayout), true);
 
-// The guest function at `address` runs `handler(ctx, base, original)` once codbo_xdk_natives_unchecked is on, else its
-// own code.
-#define CODBO_BIND_UNCHECKED(address, ...)                                                                 \
+// The guest function at `address` runs Any360's D3D handler `handler` (any360::host::rexglue::d3d_draw), with its
+// own code as the fallback.
+#define CODBO_BIND_D3D(address, handler)                                                                   \
   extern "C" void __imp__sub_##address(PPCContext& __restrict ctx, uint8_t* base);                         \
   extern "C" void sub_##address(PPCContext& __restrict ctx, uint8_t* base) {                               \
-    if (REXCVAR_GET(codbo_xdk_natives_unchecked)) {                                                        \
-      __VA_ARGS__(ctx, base, &__imp__sub_##address);                                                       \
-    } else {                                                                                               \
-      __imp__sub_##address(ctx, base);                                                                     \
-    }                                                                                                      \
+    ::any360::host::rexglue::d3d_draw::handler(ctx, base, &__imp__sub_##address);                          \
   }
 
 // The D3D runtime's GPU wait step (eight db16cyc pauses, then the device's stop flag at 10941, the ring's read
@@ -50,31 +40,63 @@ extern "C" void sub_824B3F38(PPCContext& __restrict ctx, uint8_t* base) {
 }
 
 namespace {
-namespace xn = ::any360::host::rexglue::xdk;
 namespace xs = ::any360::host::rexglue::xdk::d3d_state;
-namespace dd = ::any360::host::rexglue::d3d_draw;
+namespace xf = ::any360::xdk::d3d_fields;
 }  // namespace
 
-// The C runtime: the same instructions as Mirror's Edge's and (but memset, _stricmp) Crackdown's.
-CODBO_BIND_UNCHECKED(825FB0C0, xn::CrtStrrchr)
-CODBO_BIND_UNCHECKED(825FB2D0, xn::CrtMemset)
-CODBO_BIND_UNCHECKED(825FD3B0, xn::CrtStricmp)
-CODBO_BIND_UNCHECKED(825FD628, xn::CrtWcslen)
-CODBO_BIND_UNCHECKED(82600200, xn::CrtGetExp)
-CODBO_BIND_UNCHECKED(82609B58, xn::CrtMbtowc)
+// The C runtime: the same instructions as Mirror's Edge's and (but memset, _stricmp) Crackdown's. The others Any360
+// has natives for are found in the generated code by their instructions and bound at build time
+// (any360_bind_xdk_crt in CMakeLists.txt).
+ANY360_XDK_BIND(825FB0C0, CrtStrrchr)
+ANY360_XDK_BIND(825FB2D0, CrtMemset)
+ANY360_XDK_BIND(825FD3B0, CrtStricmp)
+ANY360_XDK_BIND(825FD628, CrtWcslen)
+ANY360_XDK_BIND(82600200, CrtGetExp)
+ANY360_XDK_BIND(82609B58, CrtMbtowc)
 
 // The D3D runtime on this title's layout: resources' type and reference counts, the format block table, a texture's
-// dimensions, the viewport and blend enables, the HiZ control's second byte, the shaders' link.
-CODBO_BIND_UNCHECKED(824A4518, xn::D3dState<xs::ResourceType>)
-CODBO_BIND_UNCHECKED(824A0378, xn::D3dState<xs::FormatBlock>)
-CODBO_BIND_UNCHECKED(824A01B8, xn::D3dState<xs::TextureDimensions>)
-CODBO_BIND_UNCHECKED(824A8E48, xn::D3dState<xs::ViewportEnable>)
-CODBO_BIND_UNCHECKED(824A7CB0, xn::D3dState<xs::BlendEnable>)
-CODBO_BIND_UNCHECKED(824A8040, xn::D3dState<xs::SeparateAlphaBlend>)
-CODBO_BIND_UNCHECKED(824A9468, xn::D3dState<xs::Field<::any360::xdk::d3d_fields::kHiZControlByte1>>)
-CODBO_BIND_UNCHECKED(824A4810, dd::ResourceAddRefOrOriginal)
-CODBO_BIND_UNCHECKED(824A5638, dd::ResourceReleaseOrOriginal)
-CODBO_BIND_UNCHECKED(824B2D88, dd::LinkShadersOrOriginal)
+// dimensions, the viewport and blend enables, the shaders' link, the dirty registers' upload.
+ANY360_XDK_BIND(824A4518, D3dState<xs::ResourceType>)
+ANY360_XDK_BIND(824A0378, D3dState<xs::FormatBlock>)
+ANY360_XDK_BIND(824A01B8, D3dState<xs::TextureDimensions>)
+ANY360_XDK_BIND(824A8E48, D3dState<xs::ViewportEnable>)
+ANY360_XDK_BIND(824A7CB0, D3dState<xs::BlendEnable>)
+ANY360_XDK_BIND(824A8040, D3dState<xs::SeparateAlphaBlend>)
+CODBO_BIND_D3D(824A4810, ResourceAddRefOrOriginal)
+CODBO_BIND_D3D(824A5638, ResourceReleaseOrOriginal)
+CODBO_BIND_D3D(824B2D88, LinkShadersOrOriginal)
+// Its scheduling of the first three instructions aside, the same instructions as Mirror's Edge's sub_82815D78.
+ANY360_XDK_BIND_WITH(824B20F0, D3dDirtyWords, codbo_d3d::kLayout.command_cursor)
+
+// The D3D runtime's render state setters, through the device fields of this title's layout (mode_control,
+// color_control, depth_control, depth_word, reset_index, wrapping, state_dirty). Each has the same instructions as
+// Mirror's Edge's, offsets and dirty bits included (the newer XDK's fields sit where Mirror's Edge's do).
+ANY360_XDK_BIND(824A7C18, D3dState<xs::CullMode>)
+ANY360_XDK_BIND(824A7C78, D3dState<xs::AlphaTestEnable>)
+ANY360_XDK_BIND(824A8138, D3dState<xs::AlphaFunc>)
+ANY360_XDK_BIND(824A8380, D3dState<xs::ZWriteEnable>)
+ANY360_XDK_BIND(824A7C48, D3dState<xs::Field<xf::kFillMode>>)
+ANY360_XDK_BIND(824A8890, D3dState<xs::Field<xf::kMultiSampleAntiAlias>>)
+ANY360_XDK_BIND(824A91D8, D3dState<xs::Field<xf::kPrimitiveResetEnable>>)
+ANY360_XDK_BIND(824A9208, D3dState<xs::Field<xf::kPrimitiveResetIndex>>)
+ANY360_XDK_BIND(824A83B0, D3dState<xs::Field<xf::kZFunc>>)
+ANY360_XDK_BIND(824A8428, D3dState<xs::Field<xf::kTwoSidedStencilMode>>)
+ANY360_XDK_BIND(824A8460, D3dState<xs::Field<xf::kStencilFunc>>)
+ANY360_XDK_BIND(824A8490, D3dState<xs::Field<xf::kStencilFail>>)
+ANY360_XDK_BIND(824A8500, D3dState<xs::Field<xf::kStencilPass>>)
+ANY360_XDK_BIND(824A84C8, D3dState<xs::Field<xf::kStencilZFail>>)
+ANY360_XDK_BIND(824A8530, D3dState<xs::Field<xf::kCcwStencilFunc>>)
+ANY360_XDK_BIND(824A8560, D3dState<xs::Field<xf::kCcwStencilFail>>)
+ANY360_XDK_BIND(824A85D0, D3dState<xs::Field<xf::kCcwStencilPass>>)
+ANY360_XDK_BIND(824A8598, D3dState<xs::Field<xf::kCcwStencilZFail>>)
+ANY360_XDK_BIND(824A9230, D3dState<xs::Field<xf::kAlphaToMaskEnable>>)
+ANY360_XDK_BIND(824A9260, D3dState<xs::Field<xf::kAlphaToMaskOffsets>>)
+ANY360_XDK_BIND(824A8AE8, D3dState<xs::Field<xf::kWrap0>>)
+ANY360_XDK_BIND(824A8BF8, D3dState<xs::Field<xf::kWrap7>>)
+ANY360_XDK_BIND(824A93D8, D3dState<xs::Field<xf::kHiZControlBit3>>)
+ANY360_XDK_BIND(824A9408, D3dState<xs::Field<xf::kHiZControlBit2>>)
+ANY360_XDK_BIND(824A9438, D3dState<xs::Field<xf::kHiZControlBit5>>)
+ANY360_XDK_BIND(824A9468, D3dState<xs::Field<xf::kHiZControlByte1>>)
 
 // The function D3DResource_Release calls on a resource whose count reached 0.
 extern "C" void sub_824A50D0(PPCContext& __restrict ctx, uint8_t* base);
@@ -99,3 +121,4 @@ ANY360_D3D_CASE(hiz_control_byte1, "Field_D3D_SetHiZControlByte1", __imp__sub_82
 ANY360_D3D_CASE(resource_addref, "Resource AddRef", __imp__sub_824A4810, state::ResourceRefCountCase<false>);
 ANY360_D3D_CASE(resource_release, "Resource Release", __imp__sub_824A5638, state::ResourceRefCountCase<true>);
 ANY360_D3D_CASE(shader_link, "shader link", __imp__sub_824B2D88, state::ShaderLink);
+ANY360_D3D_CASE(dirty_words, "dirty words", __imp__sub_824B20F0, DirtyUpload<48, true>);
