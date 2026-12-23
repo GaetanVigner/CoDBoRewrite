@@ -69,7 +69,7 @@ Frame rate uncapped, the same route every launch (a scripted input route (`--any
 Updated 2026-12-15, built and tested with Any360 0.1.808 (846d19f5). Every system call, module and rewritten function: [PROGRESS.md](docs/progress/PROGRESS.md). What is missing, step by step: [ROADMAP.md](docs/progress/ROADMAP.md). Function by function: [functions.csv](docs/progress/functions.csv).
 <!-- progress:end -->
 
-<!-- title_readme:stages begin d0ba3150 -->
+<!-- title_readme:stages begin d728afec -->
 The game's PowerPC executable is translated ahead of time into C++ ([ReXGlue](https://github.com/rexglue/rexglue-sdk)) and compiled for the PC, so the game's own code runs directly on the processor. Under it, something has to stand in for the console: its system calls, its GPU, the libraries the game was linked with. In a recompilation port that is an emulation layer. Here it is replaced piece by piece by native code, and the game's own functions are then rewritten in C++, each proven against the original, until the result is an ordinary portable program.
 
 | Step | What runs under the game | State here |
@@ -77,13 +77,13 @@ The game's PowerPC executable is translated ahead of time into C++ ([ReXGlue](ht
 | Recompiled | ReXGlue's runtime: emulated kernel, emulated GPU | `default.xex` (the campaign and Zombies) fully translated (18,886 functions; the ones reached only through pointers are declared in [config/](config/)); `default_mp.xex`, the multiplayer, is not recompiled yet |
 | System calls | `any360::sys`, native implementations of the Xbox 360 system calls | all eight groups, by default (`--any360_sys_groups=none` for ReXGlue's kernel); no call reaches ReXGlue's kernel, its local server's sockets on Any360's network (loopback: nothing leaves the machine); played 10 minutes in a level |
 | Graphics | `any360::gfx`, a Vulkan renderer fed by the game's own draw commands | by default (`--any360_gpu=false` for ReXGlue's GPU); menus, a campaign level and Zombies drawn through `any360::gfx` at 60 FPS, 10 minutes in a level with no GPU reset since the translator's forward jumps stay in one pass |
-| Library functions | `any360::xdk`, host versions of the XDK functions linked into the game | 16 XDK functions found in this executable, bound behind `--codbo_xdk_natives_unchecked` and checked on its own D3D layout by the in-game self-test (0 different); the C runtime functions Any360 has for the other titles are still to be found and checked here |
+| Library functions | `any360::xdk`, host versions of the XDK functions linked into the game | the 16 XDK functions found earlier, now on by default; 38 render state setters, 33 render state, HiZ and sampler getters, the command buffer's dirty words, XAudio's XMA submit and D3DDevice_CreateTexture, found by their bodies; and the C runtime functions Any360 has for the other titles, found by their instructions (asin/acos, ceil, the character classes, exp, pow, strtol), memcpy left to its own code until a verify on Any360 0.1.1204. Verify mode on the route with Any360 0.1.1152: 4 M calls, 0 different (wcslen and mbtowc never called there); no FPS difference beyond the launches' spread ([2026-12-24](docs/perf/2026-12-24-ready-natives/NOTES.md)) |
 | Game code | C++ rewritten function by function, checked against the recompiled original | not started (the count is in the table above) |
 
 Every system call, module and function, and what is missing in order: [docs/progress/PROGRESS.md](docs/progress/PROGRESS.md), [docs/progress/ROADMAP.md](docs/progress/ROADMAP.md).
 
 <!-- title_readme:stages end -->
-<!-- title_readme:built-on begin 15d8da3a -->
+<!-- title_readme:built-on begin c44949cd -->
 ## Built on
 
 - **[Any360](https://github.com/GaetanVigner/Any360)**, the runtime: a system layer, a Vulkan renderer and a library of native functions written once for every Xbox 360 game, with the tools that measure how much of a game runs on them. A game is a test bench for it, not its target: what one game needed is there for the next.
@@ -101,6 +101,11 @@ The other Xbox 360 games recompiled on Any360, each with the same report:
 - [Mirror's Edge](https://github.com/GaetanVigner/MirrorsEdgeRewrite)
 - [WWE SmackDown vs. Raw 2009](https://github.com/GaetanVigner/SvR2009Rewrite)
 - [Split/Second](https://github.com/GaetanVigner/SplitSecondRewrite)
+- [Far Cry 3](https://github.com/GaetanVigner/FarCry3Rewrite)
+- [Forza Motorsport 2](https://github.com/GaetanVigner/Forza2Rewrite)
+- [Fable II](https://github.com/GaetanVigner/Fable2Rewrite)
+- [Grand Theft Auto IV](https://github.com/GaetanVigner/GTA4Rewrite)
+- [Burnout Paradise](https://github.com/GaetanVigner/BurnoutParadiseRewrite)
 
 How Any360 is designed and how far it is: [the project page](https://github.com/GaetanVigner/Any360), [its progress](https://github.com/GaetanVigner/Any360/blob/main/docs/progress.svg), [the rule native functions follow](https://github.com/GaetanVigner/Any360/blob/main/docs/NATIVE_FUNCTIONS.md).
 
