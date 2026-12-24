@@ -36,9 +36,9 @@ set(CODBO_ANY360_DIR "${CMAKE_CURRENT_SOURCE_DIR}/../Any360" CACHE PATH "Any360 
 add_subdirectory("${CODBO_ANY360_DIR}/layer/sys" any360 EXCLUDE_FROM_ALL)
 target_link_libraries(codbo PRIVATE any360_host_rexglue)
 # The C runtime functions Any360 has natives for, found in the generated code by their instructions (Any360's
-# tools/xdk_crt.py) and bound at build time; those src/xdk_natives.cpp binds itself are left out. memcpy (825F8A40) runs
-# its own code: 1,328 of 120.3M calls different in the 2026-12-23 verify run (14,864-byte copies onto thread stacks).
-any360_bind_xdk_crt(codbo "${CMAKE_CURRENT_SOURCE_DIR}/generated/default" 825F8A40)
+# tools/xdk_crt.py) and bound at build time; those src/xdk_natives.cpp binds itself are left out. memcpy (825F8A40) is
+# bound again from Any360 0.1.1204 (its copy fixes); it was left out on 0.1.1152 after 1,328 of 120.3M calls differed.
+any360_bind_xdk_crt(codbo "${CMAKE_CURRENT_SOURCE_DIR}/generated/default")
 # D3DDevice_CreateTexture, found by its instructions (Any360's tools/d3d_textures.py) and bound at build time with its
 # self-test case; it runs natively with --any360_xdk_unchecked until its in-game check.
 any360_bind_d3d_textures(codbo "${CMAKE_CURRENT_SOURCE_DIR}/generated/default")
