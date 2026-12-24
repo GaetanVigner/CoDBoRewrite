@@ -11,7 +11,7 @@
 #include "any360/host/xdk_natives.h"
 #include "d3d_layout.h"
 
-// The D3D device layout of this title's runtime (src/d3d_layout.h, generated from Any360's titles/codbo/d3d_layout.json),
+// The D3D device layout of this title's runtime (d3d_layout.h, written by the build from Any360's titles/codbo/d3d_layout.json),
 // set before the title's first D3D call.
 [[maybe_unused]] static const bool kD3dLayoutSet =
     (::any360::host::rexglue::xdk::SetD3dLayout(codbo_d3d::kLayout), true);
@@ -181,3 +181,84 @@ ANY360_D3D_CASE(resource_addref, "Resource AddRef", __imp__sub_824A4810, state::
 ANY360_D3D_CASE(resource_release, "Resource Release", __imp__sub_824A5638, state::ResourceRefCountCase<true>);
 ANY360_D3D_CASE(shader_link, "shader link", __imp__sub_824B2D88, state::ShaderLink);
 ANY360_D3D_CASE(dirty_words, "dirty words", __imp__sub_824B20F0, DirtyUpload<48, true>);
+
+// The render-state getters, each against its own code (no proof on this title before, fn-handler 2026-12-24).
+ANY360_D3D_CASE(get_824a7c38, "GetRenderState CullMode", __imp__sub_824A7C38,
+                State<xs::GetRenderState<::any360::xdk::D3dRenderStateRead::kCullMode>, cs::RenderStateFields>);
+ANY360_D3D_CASE(get_824a7c68, "GetFillMode", __imp__sub_824A7C68, State<xs::Field<xf::kGetFillMode>, cs::FieldInputs<xf::kGetFillMode>>);
+ANY360_D3D_CASE(get_824a7ca0, "GetRenderState AlphaTestEnable", __imp__sub_824A7CA0,
+                State<xs::GetRenderState<::any360::xdk::D3dRenderStateRead::kAlphaTestEnable>, cs::RenderStateFields>);
+ANY360_D3D_CASE(get_824a7d30, "GetRenderState BlendEnable", __imp__sub_824A7D30,
+                State<xs::GetRenderState<::any360::xdk::D3dRenderStateRead::kBlendEnable>, cs::RenderStateFields>);
+ANY360_D3D_CASE(get_824a7dc0, "GetBlendOp", __imp__sub_824A7DC0, State<xs::Field<xf::kGetBlendOp>, cs::FieldInputs<xf::kGetBlendOp>>);
+ANY360_D3D_CASE(get_824a7e50, "GetRenderState SrcBlend", __imp__sub_824A7E50,
+                State<xs::GetRenderState<::any360::xdk::D3dRenderStateRead::kSrcBlend>, cs::RenderStateFields>);
+ANY360_D3D_CASE(get_824a7ee0, "GetRenderState DestBlend", __imp__sub_824A7EE0,
+                State<xs::GetRenderState<::any360::xdk::D3dRenderStateRead::kDestBlend>, cs::RenderStateFields>);
+ANY360_D3D_CASE(get_824a7f50, "GetBlendOpAlpha", __imp__sub_824A7F50, State<xs::Field<xf::kGetBlendOpAlpha>, cs::FieldInputs<xf::kGetBlendOpAlpha>>);
+ANY360_D3D_CASE(get_824a8158, "GetRenderState AlphaFunc", __imp__sub_824A8158,
+                State<xs::GetRenderState<::any360::xdk::D3dRenderStateRead::kAlphaFunc>, cs::RenderStateFields>);
+ANY360_D3D_CASE(get_824a83a0, "GetRenderState ZWriteEnable", __imp__sub_824A83A0,
+                State<xs::GetRenderState<::any360::xdk::D3dRenderStateRead::kZWriteEnable>, cs::RenderStateFields>);
+ANY360_D3D_CASE(get_824a83d8, "GetZFunc", __imp__sub_824A83D8, State<xs::Field<xf::kGetZFunc>, cs::FieldInputs<xf::kGetZFunc>>);
+ANY360_D3D_CASE(get_824a8450, "GetTwoSidedStencilMode", __imp__sub_824A8450, State<xs::Field<xf::kGetTwoSidedStencilMode>, cs::FieldInputs<xf::kGetTwoSidedStencilMode>>);
+ANY360_D3D_CASE(get_824a8480, "GetStencilFunc", __imp__sub_824A8480, State<xs::Field<xf::kGetStencilFunc>, cs::FieldInputs<xf::kGetStencilFunc>>);
+ANY360_D3D_CASE(get_824a84b8, "GetStencilFail", __imp__sub_824A84B8, State<xs::Field<xf::kGetStencilFail>, cs::FieldInputs<xf::kGetStencilFail>>);
+ANY360_D3D_CASE(get_824a84f0, "GetStencilZFail", __imp__sub_824A84F0, State<xs::Field<xf::kGetStencilZFail>, cs::FieldInputs<xf::kGetStencilZFail>>);
+ANY360_D3D_CASE(get_824a8520, "GetStencilPass", __imp__sub_824A8520, State<xs::Field<xf::kGetStencilPass>, cs::FieldInputs<xf::kGetStencilPass>>);
+ANY360_D3D_CASE(get_824a8550, "GetCcwStencilFunc", __imp__sub_824A8550, State<xs::Field<xf::kGetCcwStencilFunc>, cs::FieldInputs<xf::kGetCcwStencilFunc>>);
+ANY360_D3D_CASE(get_824a8588, "GetCcwStencilFail", __imp__sub_824A8588, State<xs::Field<xf::kGetCcwStencilFail>, cs::FieldInputs<xf::kGetCcwStencilFail>>);
+ANY360_D3D_CASE(get_824a85c0, "GetCcwStencilZFail", __imp__sub_824A85C0, State<xs::Field<xf::kGetCcwStencilZFail>, cs::FieldInputs<xf::kGetCcwStencilZFail>>);
+ANY360_D3D_CASE(get_824a85f0, "GetCcwStencilPass", __imp__sub_824A85F0, State<xs::Field<xf::kGetCcwStencilPass>, cs::FieldInputs<xf::kGetCcwStencilPass>>);
+ANY360_D3D_CASE(get_824a88b0, "GetMultiSampleAntiAlias", __imp__sub_824A88B0, State<xs::Field<xf::kGetMultiSampleAntiAlias>, cs::FieldInputs<xf::kGetMultiSampleAntiAlias>>);
+ANY360_D3D_CASE(get_824a8d58, "GetWrap1", __imp__sub_824A8D58, State<xs::Field<xf::kGetWrap1>, cs::FieldInputs<xf::kGetWrap1>>);
+ANY360_D3D_CASE(get_824a8d68, "GetWrap2", __imp__sub_824A8D68, State<xs::Field<xf::kGetWrap2>, cs::FieldInputs<xf::kGetWrap2>>);
+ANY360_D3D_CASE(get_824a8d78, "GetWrap3", __imp__sub_824A8D78, State<xs::Field<xf::kGetWrap3>, cs::FieldInputs<xf::kGetWrap3>>);
+ANY360_D3D_CASE(get_824a8d98, "GetWrap5", __imp__sub_824A8D98, State<xs::Field<xf::kGetWrap5>, cs::FieldInputs<xf::kGetWrap5>>);
+ANY360_D3D_CASE(get_824a8db8, "GetWrap7", __imp__sub_824A8DB8, State<xs::Field<xf::kGetWrap7>, cs::FieldInputs<xf::kGetWrap7>>);
+ANY360_D3D_CASE(get_824a91f8, "GetPrimitiveResetEnable", __imp__sub_824A91F8, State<xs::Field<xf::kGetPrimitiveResetEnable>, cs::FieldInputs<xf::kGetPrimitiveResetEnable>>);
+ANY360_D3D_CASE(get_824a9250, "GetAlphaToMaskEnable", __imp__sub_824A9250, State<xs::Field<xf::kGetAlphaToMaskEnable>, cs::FieldInputs<xf::kGetAlphaToMaskEnable>>);
+ANY360_D3D_CASE(get_824a93f8, "GetHiZControlBit3", __imp__sub_824A93F8, State<xs::Field<xf::kGetHiZControlBit3>, cs::FieldInputs<xf::kGetHiZControlBit3>>);
+ANY360_D3D_CASE(get_824a9428, "GetHiZControlBit2", __imp__sub_824A9428, State<xs::Field<xf::kGetHiZControlBit2>, cs::FieldInputs<xf::kGetHiZControlBit2>>);
+ANY360_D3D_CASE(get_824a9458, "GetHiZControlBit5", __imp__sub_824A9458, State<xs::Field<xf::kGetHiZControlBit5>, cs::FieldInputs<xf::kGetHiZControlBit5>>);
+ANY360_D3D_CASE(get_824a9968, "GetMaxAnisotropy", __imp__sub_824A9968, State<xs::Field<xf::kGetMaxAnisotropy>, cs::FieldInputs<xf::kGetMaxAnisotropy>>);
+ANY360_D3D_CASE(get_824a9b30, "GetMaxMipLevel", __imp__sub_824A9B30, State<xs::Field<xf::kGetMaxMipLevel>, cs::FieldInputs<xf::kGetMaxMipLevel>>);
+
+// The render-state setters, each against its own code (no case of its own before: a shared verify count proves none).
+ANY360_D3D_CASE(set_824a7c18, "SetRenderState CullMode", __imp__sub_824A7C18, State<xs::CullMode, cs::RenderStateFields>);
+ANY360_D3D_CASE(set_824a7c78, "SetRenderState AlphaTestEnable", __imp__sub_824A7C78, State<xs::AlphaTestEnable, cs::RenderStateFields>);
+ANY360_D3D_CASE(set_824a8138, "SetRenderState AlphaFunc", __imp__sub_824A8138, State<xs::AlphaFunc, cs::RenderStateFields>);
+ANY360_D3D_CASE(set_824a8380, "SetRenderState ZWriteEnable", __imp__sub_824A8380, State<xs::ZWriteEnable, cs::RenderStateFields>);
+ANY360_D3D_CASE(set_824a7c48, "FillMode", __imp__sub_824A7C48, State<xs::Field<xf::kFillMode>, cs::FieldInputs<xf::kFillMode>>);
+ANY360_D3D_CASE(set_824a8890, "MultiSampleAntiAlias", __imp__sub_824A8890, State<xs::Field<xf::kMultiSampleAntiAlias>, cs::FieldInputs<xf::kMultiSampleAntiAlias>>);
+ANY360_D3D_CASE(set_824a91d8, "PrimitiveResetEnable", __imp__sub_824A91D8, State<xs::Field<xf::kPrimitiveResetEnable>, cs::FieldInputs<xf::kPrimitiveResetEnable>>);
+ANY360_D3D_CASE(set_824a9208, "PrimitiveResetIndex", __imp__sub_824A9208, State<xs::Field<xf::kPrimitiveResetIndex>, cs::FieldInputs<xf::kPrimitiveResetIndex>>);
+ANY360_D3D_CASE(set_824a83b0, "ZFunc", __imp__sub_824A83B0, State<xs::Field<xf::kZFunc>, cs::FieldInputs<xf::kZFunc>>);
+ANY360_D3D_CASE(set_824a8428, "TwoSidedStencilMode", __imp__sub_824A8428, State<xs::Field<xf::kTwoSidedStencilMode>, cs::FieldInputs<xf::kTwoSidedStencilMode>>);
+ANY360_D3D_CASE(set_824a8460, "StencilFunc", __imp__sub_824A8460, State<xs::Field<xf::kStencilFunc>, cs::FieldInputs<xf::kStencilFunc>>);
+ANY360_D3D_CASE(set_824a8490, "StencilFail", __imp__sub_824A8490, State<xs::Field<xf::kStencilFail>, cs::FieldInputs<xf::kStencilFail>>);
+ANY360_D3D_CASE(set_824a8500, "StencilPass", __imp__sub_824A8500, State<xs::Field<xf::kStencilPass>, cs::FieldInputs<xf::kStencilPass>>);
+ANY360_D3D_CASE(set_824a84c8, "StencilZFail", __imp__sub_824A84C8, State<xs::Field<xf::kStencilZFail>, cs::FieldInputs<xf::kStencilZFail>>);
+ANY360_D3D_CASE(set_824a8530, "CcwStencilFunc", __imp__sub_824A8530, State<xs::Field<xf::kCcwStencilFunc>, cs::FieldInputs<xf::kCcwStencilFunc>>);
+ANY360_D3D_CASE(set_824a8560, "CcwStencilFail", __imp__sub_824A8560, State<xs::Field<xf::kCcwStencilFail>, cs::FieldInputs<xf::kCcwStencilFail>>);
+ANY360_D3D_CASE(set_824a85d0, "CcwStencilPass", __imp__sub_824A85D0, State<xs::Field<xf::kCcwStencilPass>, cs::FieldInputs<xf::kCcwStencilPass>>);
+ANY360_D3D_CASE(set_824a8598, "CcwStencilZFail", __imp__sub_824A8598, State<xs::Field<xf::kCcwStencilZFail>, cs::FieldInputs<xf::kCcwStencilZFail>>);
+ANY360_D3D_CASE(set_824a9230, "AlphaToMaskEnable", __imp__sub_824A9230, State<xs::Field<xf::kAlphaToMaskEnable>, cs::FieldInputs<xf::kAlphaToMaskEnable>>);
+ANY360_D3D_CASE(set_824a9260, "AlphaToMaskOffsets", __imp__sub_824A9260, State<xs::Field<xf::kAlphaToMaskOffsets>, cs::FieldInputs<xf::kAlphaToMaskOffsets>>);
+ANY360_D3D_CASE(set_824a8ae8, "Wrap0", __imp__sub_824A8AE8, State<xs::Field<xf::kWrap0>, cs::FieldInputs<xf::kWrap0>>);
+ANY360_D3D_CASE(set_824a8bf8, "Wrap7", __imp__sub_824A8BF8, State<xs::Field<xf::kWrap7>, cs::FieldInputs<xf::kWrap7>>);
+ANY360_D3D_CASE(set_824a8600, "StencilRef", __imp__sub_824A8600, State<xs::Field<xf::kStencilRef>, cs::FieldInputs<xf::kStencilRef>>);
+ANY360_D3D_CASE(set_824a8620, "StencilMask", __imp__sub_824A8620, State<xs::Field<xf::kStencilMask>, cs::FieldInputs<xf::kStencilMask>>);
+ANY360_D3D_CASE(set_824a8640, "StencilWriteMask", __imp__sub_824A8640, State<xs::Field<xf::kStencilWriteMask>, cs::FieldInputs<xf::kStencilWriteMask>>);
+ANY360_D3D_CASE(set_824a8660, "CcwStencilRef", __imp__sub_824A8660, State<xs::Field<xf::kCcwStencilRef>, cs::FieldInputs<xf::kCcwStencilRef>>);
+ANY360_D3D_CASE(set_824a8680, "CcwStencilMask", __imp__sub_824A8680, State<xs::Field<xf::kCcwStencilMask>, cs::FieldInputs<xf::kCcwStencilMask>>);
+ANY360_D3D_CASE(set_824a86a0, "CcwStencilWriteMask", __imp__sub_824A86A0, State<xs::Field<xf::kCcwStencilWriteMask>, cs::FieldInputs<xf::kCcwStencilWriteMask>>);
+ANY360_D3D_CASE(set_824a8b08, "Wrap1", __imp__sub_824A8B08, State<xs::Field<xf::kWrap1>, cs::FieldInputs<xf::kWrap1>>);
+ANY360_D3D_CASE(set_824a8b30, "Wrap2", __imp__sub_824A8B30, State<xs::Field<xf::kWrap2>, cs::FieldInputs<xf::kWrap2>>);
+ANY360_D3D_CASE(set_824a8b58, "Wrap3", __imp__sub_824A8B58, State<xs::Field<xf::kWrap3>, cs::FieldInputs<xf::kWrap3>>);
+ANY360_D3D_CASE(set_824a8b80, "Wrap4", __imp__sub_824A8B80, State<xs::Field<xf::kWrap4>, cs::FieldInputs<xf::kWrap4>>);
+ANY360_D3D_CASE(set_824a8ba8, "Wrap5", __imp__sub_824A8BA8, State<xs::Field<xf::kWrap5>, cs::FieldInputs<xf::kWrap5>>);
+ANY360_D3D_CASE(set_824a8bd0, "Wrap6", __imp__sub_824A8BD0, State<xs::Field<xf::kWrap6>, cs::FieldInputs<xf::kWrap6>>);
+ANY360_D3D_CASE(set_824a93d8, "HiZControlBit3", __imp__sub_824A93D8, State<xs::Field<xf::kHiZControlBit3>, cs::FieldInputs<xf::kHiZControlBit3>>);
+ANY360_D3D_CASE(set_824a9408, "HiZControlBit2", __imp__sub_824A9408, State<xs::Field<xf::kHiZControlBit2>, cs::FieldInputs<xf::kHiZControlBit2>>);
+ANY360_D3D_CASE(set_824a9438, "HiZControlBit5", __imp__sub_824A9438, State<xs::Field<xf::kHiZControlBit5>, cs::FieldInputs<xf::kHiZControlBit5>>);
