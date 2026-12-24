@@ -1,0 +1,15 @@
+﻿
+# before the first launch: busy outside the game: xdk_d3d_state_tests (49664) 99 %; pinned to lot G: 
+=== before (before_01.log) DISTURBED (outside the game up to 1,09 cores over 10 s)
+=== after (after_02.log) (outside the game up to 0,74 cores)
+=== before (before_03.log) (outside the game up to 0,75 cores)
+=== after (after_04.log) (outside the game up to 0,75 cores)
+=== before (before_05.log) (outside the game up to 0,74 cores)
+=== after (after_06.log) (outside the game up to 0,72 cores)
+=== before (before_07.log) (outside the game up to 0,74 cores)
+=== after (after_08.log) (outside the game up to 0,78 cores)
+=== before (before_09.log) (outside the game up to 0,70 cores)
+=== after (after_10.log) (outside the game up to 0,69 cores)
+=== before (before_11.log) DISTURBED (outside the game up to 1,66 cores over 10 s)
+=== before (before_12.log) DISTURBED (outside the game up to 2,82 cores over 10 s)
+=== before (before_13.log) DISTURBED (outside the game up to 1,00 cores over 10 s)
