@@ -72,3 +72,36 @@ sub_824A5638, sub_824B2D88, the link with its r3-r6 arguments) against the nativ
 copy of CoD's device in game, 0 different. The native link has changed since only by the fix that run made (9c885894).
 
 Scratch paths are replaced by `userdata` and `C:/Users/<user>`.
+
+## Rerun on the bar scene (`bar-scene/`, 2026-12-24 00:59-01:31)
+
+The same two builds, lot G, uncapped, 2560x1440, route1 replay 150 s a launch (menus, the intro, then the bar scene
+from about 90 s), alternating. Every 10 s the five busiest processes and the whole machine's processor time outside the
+game were sampled; a launch where the processes outside the game used more than one core over a 10 s sample is marked
+DISTURBED in runs.txt and left out (before_01: a unit test at 99 % of a core at the start; before_11-13: the desktop in
+use, up to 2.8 cores; the sample counts the whole machine, not only lot G's cores). The clean launches used at most
+0.78 cores outside the game. Clean: before 03, 05, 07, 09; after 02, 04, 06, 08, 10.
+
+Compared on the same seconds of the route in both builds (`same_seconds.py`: each launch's periods without diagnostics,
+by seconds from the log's first line), each launch's mean over the window, rank test across launches:
+
+| 90-150 s (the bar scene) | after | before | z (after against before) |
+|---|---:|---:|---:|
+| FPS | 66.2 | 66.5 | +0.98 |
+| 10% low | 38.1 | 44.4 | -0.49 |
+| 1% low | 20.8 | 24.0 | -0.24 |
+
+Over 50-150 s: FPS 66.3 against 70.3 (z +0.24), 10% low 39.2 against 47.2 (z -1.22), 1% low 20.0 against 24.8 (z -0.49).
+One before launch (before_07: 91.6 FPS, 1% low 41.1 over 90-150 s) pulls the before means up; the other three sit with
+the after launches (medians over launches, FPS / 10% / 1% low: after 65.0 / 33.9 / 22.5, before 60.2 / 39.6 / 20.5).
+No difference on the bar scene: 4 + 5 clean launches, every z within ±1.22.
+
+Profiles of the bar scene (`bar-scene/profile-*`, `--any360_profile_after=85 --any360_profile_seconds=60`, one untimed
+launch a build, lot G; the machine was busy outside the game meanwhile, up to 3.8 and 5.6 cores): the same picture in
+both builds. 40% (before) and 42% (after) of the processor time sampled is spent in functions that take the runtime's global lock, which the
+recompiled code enters for `mfmsr` / `mtmsrd r13` around a reservation (`ldarx` / `stdcx.`): first sub_825450A8,
+sub_82545308, sub_82546470, sub_82546628, sub_825462F8, sub_825463E0 and sub_82545618 (33.1% before, 35.7% after), a
+lock-free list (a 64-bit compare and swap with a counter, retried until it holds; elements copied with memcpy) outside
+every library range of titles/codbo/modules.json. The host side is the lock's: SRW lock acquire, release and sleep,
+`Mtx_lock`, `global_critical_region::mutex`. The natives bound here are not in the picture; memcpy (still its own code)
+is 2.2% and 1.8%.
