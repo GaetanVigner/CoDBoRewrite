@@ -153,8 +153,7 @@ ANY360_XDK_BIND(824A9408, D3dState<xs::Field<xf::kHiZControlBit2>>)
 ANY360_XDK_BIND(824A9438, D3dState<xs::Field<xf::kHiZControlBit5>>)
 ANY360_XDK_BIND(824A9468, D3dState<xs::Field<xf::kHiZControlByte1>>)
 
-// floor (432 static call sites), matched on Any360 0.1.1222. Any360 declares the native unchecked: CoD's own code runs
-// until that changes or the title runs with any360_xdk_unchecked; any360_xdk_verify compares both sides either way.
+// floor (432 static call sites), a build tools/xdk_crt.py does not match.
 ANY360_XDK_BIND(825F82E0, CrtFloorNative)  // floor
 
 // The function D3DResource_Release calls on a resource whose count reached 0.
