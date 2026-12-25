@@ -61,23 +61,23 @@ Frame rate uncapped, the same route every launch (a scripted input route (`--any
 
 | | Where it stands |
 |---|---|
-| **System calls** | 255 of 255 on `any360::sys` |
-| **Graphics** | `any360::gfx`, a Vulkan renderer handling 285 of 285 Xbox 360 GPU features |
+| **System calls** | 243 of 255 on `any360::sys`, 11 more in Any360 but not bound yet (ReXGlue answers them), 1 stubs |
+| **Graphics** | `any360::gfx`, a Vulkan renderer handling 285 of 286 Xbox 360 GPU features |
 | **Host** | ReXGlue's loader, threads and window; Any360's own host is not started |
-| **Game code** | 1 of 16,522 functions rewritten in C++ (0.01%) |
+| **Game code** | 2 of 16,313 functions rewritten in C++ (0.01%) |
 
-Updated 2026-12-15, built and tested with Any360 0.1.808 (846d19f5). Every system call, module and rewritten function: [PROGRESS.md](docs/progress/PROGRESS.md). What is missing, step by step: [ROADMAP.md](docs/progress/ROADMAP.md). Function by function: [functions.csv](docs/progress/functions.csv).
+Updated 2026-12-25, built and tested with Any360 0.1.1473 (8a5ff999). Every system call, module and rewritten function: [PROGRESS.md](docs/progress/PROGRESS.md). What is missing, step by step: [ROADMAP.md](docs/progress/ROADMAP.md). Function by function: [functions.csv](docs/progress/functions.csv).
 <!-- progress:end -->
 
-<!-- title_readme:stages begin 086c0931 -->
+<!-- title_readme:stages begin 43528266 -->
 The game's PowerPC executable is translated ahead of time into C++ ([ReXGlue](https://github.com/rexglue/rexglue-sdk)) and compiled for the PC, so the game's own code runs directly on the processor. Under it, something has to stand in for the console: its system calls, its GPU, the libraries the game was linked with. In a recompilation port that is an emulation layer. Here it is replaced piece by piece by native code, and the game's own functions are then rewritten in C++, each proven against the original, until the result is an ordinary portable program.
 
 | Step | What runs under the game | State here |
 |---|---|---|
 | Recompiled | ReXGlue's runtime: emulated kernel, emulated GPU | `default.xex` (the campaign and Zombies) fully translated (18,886 functions; the ones reached only through pointers are declared in [config/](config/)); `default_mp.xex`, the multiplayer, is not recompiled yet |
-| System calls | `any360::sys`, native implementations of the Xbox 360 system calls | all eight groups, by default (`--any360_sys_groups=none` for ReXGlue's kernel); no call reaches ReXGlue's kernel, its local server's sockets on Any360's network (loopback: nothing leaves the machine); played 10 minutes in a level |
+| System calls | `any360::sys`, native implementations of the Xbox 360 system calls | all eight groups, by default (`--any360_sys_groups=none` for ReXGlue's kernel); ReXGlue's runtime still answers the video calls that no Any360 binding has yet; its local server's sockets on Any360's network (loopback: nothing leaves the machine); played 10 minutes in a level |
 | Graphics | `any360::gfx`, a Vulkan renderer fed by the game's own draw commands | by default (`--any360_gpu=false` for ReXGlue's GPU); menus, a campaign level and Zombies drawn through `any360::gfx` at 60 FPS, 10 minutes in a level with no GPU reset since the translator's forward jumps stay in one pass |
-| Library functions | `any360::xdk`, host versions of the XDK functions linked into the game | the 16 XDK functions found earlier, now on by default; 38 render state setters, 33 render state, HiZ and sampler getters, the command buffer's dirty words, XAudio's XMA submit and D3DDevice_CreateTexture, found by their bodies; and the C runtime functions Any360 has for the other titles, found by their instructions (asin/acos, ceil, the character classes, exp, pow, strtol), memcpy, memmove, the forward copy, strncmp and floor. Verify mode on the route with Any360 0.1.1391: 155 M calls, 0 different, counted address by address (wcslen, mbtowc, the asin/acos core and the strtol core never called there); D3D self-test: 82 cases, 0 different; FPS: no difference on the bar scene, 4 + 5 clean launches compared on the same seconds, every z within ±1.22 ([2026-12-24](docs/perf/2026-12-24-ready-natives/NOTES.md)) |
+| Library functions | `any360::xdk`, host versions of the XDK functions linked into the game | the 16 XDK functions found earlier, now on by default; 38 render state setters, 33 render state, HiZ and sampler getters, the command buffer's dirty words, XAudio's XMA submit and D3DDevice_CreateTexture, found by their bodies; GetLastError and SetLastError (proven on the game's own code by Any360 0.1.1439); and the C runtime functions Any360 has for the other titles, found by their instructions (asin/acos, ceil, the character classes, exp, pow, strtol), memcpy, memmove, the forward copy, strncmp and floor. Verify mode on the route with Any360 0.1.1391: 155 M calls, 0 different, counted address by address (wcslen, mbtowc, the asin/acos core and the strtol core never called there); D3D self-test: 82 cases, 0 different; FPS: no difference on the bar scene, 4 + 5 clean launches compared on the same seconds, every z within ±1.22 ([2026-12-24](docs/perf/2026-12-24-ready-natives/NOTES.md)) |
 | Game code | C++ rewritten function by function, checked against the recompiled original | not started (the count is in the table above) |
 
 Every system call, module and function, and what is missing in order: [docs/progress/PROGRESS.md](docs/progress/PROGRESS.md), [docs/progress/ROADMAP.md](docs/progress/ROADMAP.md).
@@ -121,10 +121,10 @@ The other Xbox 360 games recompiled on Any360, each with the same report:
 How Any360 is designed and how far it is: [the project page](https://github.com/GaetanVigner/Any360), [its progress](https://github.com/GaetanVigner/Any360/blob/main/docs/progress.svg), [the rule native functions follow](https://github.com/GaetanVigner/Any360/blob/main/docs/NATIVE_FUNCTIONS.md).
 
 <!-- title_readme:built-on end -->
-<!-- title_readme:running begin a2a9456c -->
+<!-- title_readme:running begin 6d7e4f36 -->
 ## Running it
 
-Both bindings are on by default: `codbo.exe` draws through `any360::gfx` (Vulkan) and makes every Xbox system call on `any360::sys`, as Any360Launcher starts it. To run on ReXGlue's runtime instead, as recompiled:
+Both bindings are on by default: `codbo.exe` draws through `any360::gfx` (Vulkan) and makes its Xbox system calls on `any360::sys`, but for the video calls that no Any360 binding has yet (ReXGlue's runtime answers them), as Any360Launcher starts it. To run on ReXGlue's runtime instead, as recompiled:
 
 ```
 codbo.exe --any360_gpu=false --any360_sys_groups=none

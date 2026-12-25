@@ -1,10 +1,27 @@
 # Call of Duty: Black Ops: roadmap
 
-Generated on 2026-12-15 with [PROGRESS.md](PROGRESS.md). The rewrite is done when nothing of the Xbox 360 or of ReXGlue's runtime is left under the game: every system call on `any360::sys`, graphics on `any360::gfx`, Any360 as the host, and the game's code as portable C++. Steps are in working order; each lists what it still needs.
+Generated on 2026-12-25 with [PROGRESS.md](PROGRESS.md). The rewrite is done when nothing of the Xbox 360 or of ReXGlue's runtime is left under the game: every system call on `any360::sys`, graphics on `any360::gfx`, Any360 as the host, and the game's code as portable C++. Steps are in working order; each lists what it still needs.
 
 ## 1. System calls on any360::sys
 
-All 255 imports run on `any360::sys` (all eight groups, by default (`--any360_sys_groups=none` for ReXGlue's kernel); no call reaches ReXGlue's kernel, its local server's sockets on Any360's network (loopback: nothing leaves the machine); played 10 minutes in a level).
+243 of 255 imports run on `any360::sys`; 12 do not yet.
+
+| Group | Calls to switch | Opt-in | Ready in Any360 | In Any360, not bound | Missing in Any360 |
+|---|---|---|---|---|---|
+| xam | 1 | 0 | 0 | 0 | 1 |
+| video | 11 | 0 | 0 | 11 | 0 |
+
+<details><summary>xam: 1 calls</summary>
+
+`NetDll_XNetGetConnectStatus` (stub)
+
+</details>
+
+<details><summary>video: 11 calls</summary>
+
+`VdEnableDisableClockGating` (unbound) `VdGetCurrentDisplayGamma` (unbound) `VdGetCurrentDisplayInformation` (unbound) `VdIsHSIOTrainingSucceeded` (unbound) `VdPersistDisplay` (unbound) `VdQueryVideoFlags` (unbound) `VdQueryVideoMode` (unbound) `VdRetrainEDRAM` (unbound) `VdRetrainEDRAMWorker` (unbound) `VdSetDisplayMode` (unbound) `XGetVideoMode` (unbound)
+
+</details>
 
 ## 2. Graphics on any360::gfx
 
@@ -14,10 +31,11 @@ The title draws through `any360::gfx`: by default (`--any360_gpu=false` for ReXG
 - Short green artifacts at the start of a level, and lighting that shifts with the camera's rotation.
 - Dotted artifacts on some items (also on ReXGlue's Vulkan backend: the shared translator).
 
-GPU features `any360::gfx` does not handle yet (0 of 285; none stops this title today, each is one a title may need):
+GPU features `any360::gfx` does not handle yet (1 of 286; none stops this title today, each is one a title may need):
 
 | Family | Features |
 |---|---|
+| texture formats | k_1_REVERSE |
 
 ## 3. Any360 as the host
 
@@ -38,25 +56,33 @@ SDK code linked into the executable is not decompiled: Any360 provides the same 
 
 | Library range | Functions | Instructions | Replaced | Verified in the sandbox | Left |
 |---|---|---|---|---|---|
-| XDK audio (XAudio, XMA) | 668 | 37,373 | 0 | 0 | 668 |
-| XDK D3D runtime | 564 | 32,844 | 0 | 0 | 564 |
-| XAPI (Win32 layer over the kernel and XAM) | 388 | 23,799 | 0 | 0 | 388 |
-| C runtime (CRT) | 359 | 23,360 | 0 | 0 | 359 |
+| XDK audio (XAudio, XMA) | 713 | 40,271 | 1 | 0 | 712 |
+| XDK D3D runtime | 564 | 32,844 | 82 | 0 | 482 |
+| XAPI (Win32 layer over the kernel and XAM) | 388 | 23,799 | 2 | 0 | 386 |
+| C runtime (CRT) | 359 | 23,360 | 7 | 0 | 352 |
 | XDK D3DX and XGraphics (shader compiler) | 272 | 13,890 | 0 | 0 | 272 |
 | XDK Xbox Live and voice (XOnline, XHV) | 142 | 9,356 | 0 | 0 | 142 |
+| zlib 1.2.3 | 32 | 5,091 | 0 | 0 | 32 |
+| library functions among the game code | 2 | 292 | 0 | 0 | 2 |
+
+Third-party middleware the game links (physics, AI, scripting, video and the like) is neither the game's own code nor something Any360 provides. It is not rewritten function by function: it stays recompiled, or is replaced by the vendor's library for the target platform (or an open implementation) once the game's code around it is portable.
+
+| Middleware | Functions | Instructions |
+|---|---|---|
+| Bink video | 130 | 15,759 |
 
 ## 5. Game code as portable C++
 
-16,521 of 16,522 game functions are still recompiled PowerPC. The list, function by function, is [functions.csv](functions.csv) (state `recompiled` or `verified`). By module, largest first:
+16,311 of 16,313 game functions are still recompiled PowerPC. The list, function by function, is [functions.csv](functions.csv) (state `recompiled` or `verified`). By module, largest first:
 
 | Module | Functions left | Instructions left | Rewritten | Verified |
 |---|---|---|---|---|
-| code 823xxxxx | 4,016 | 258,802 | 1 | 0 |
+| code 823xxxxx | 3,983 | 253,458 | 2 | 0 |
 | code 822xxxxx | 3,793 | 259,828 | 0 | 0 |
-| code 825xxxxx | 3,315 | 229,370 | 0 | 0 |
+| code 825xxxxx | 3,270 | 226,472 | 0 | 0 |
 | code 821xxxxx | 2,610 | 226,810 | 0 | 0 |
-| code 824xxxxx | 2,361 | 169,179 | 0 | 0 |
-| code 826xxxxx | 426 | 21,756 | 0 | 0 |
+| code 824xxxxx | 2,359 | 168,887 | 0 | 0 |
+| code 826xxxxx | 296 | 5,997 | 0 | 0 |
 
 Order of work: symbol recovery and library recognition first (they shrink this list), then leaf functions (no calls: each is checked alone), then their callers, module by module; every rewrite is bound over the recompiled function and proven equal in the guest sandbox before it replaces it (Any360's `pipeline/any360.py <title> select | decompile | bind | verify`).
 
