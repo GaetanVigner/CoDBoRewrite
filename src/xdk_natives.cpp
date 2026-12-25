@@ -54,6 +54,10 @@ ANY360_XDK_BIND(825FD628, CrtWcslen)
 ANY360_XDK_BIND(82600200, CrtGetExp)
 ANY360_XDK_BIND(82609B58, CrtMbtowc)
 
+// XAPI: the thread's last error (xdk::XapiGetLastError, xdk::XapiSetLastError).
+ANY360_XDK_BIND(824DD628, XapiGetLastError)
+ANY360_XDK_BIND(824DD5D8, XapiSetLastError)
+
 // The D3D runtime on this title's layout: resources' type and reference counts, the format block table, a texture's
 // dimensions, the viewport and blend enables, the shaders' link, the dirty registers' upload.
 ANY360_XDK_BIND(824A4518, D3dState<xs::ResourceType>)
