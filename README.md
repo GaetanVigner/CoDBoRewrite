@@ -83,6 +83,17 @@ The game's PowerPC executable is translated ahead of time into C++ ([ReXGlue](ht
 Every system call, module and function, and what is missing in order: [docs/progress/PROGRESS.md](docs/progress/PROGRESS.md), [docs/progress/ROADMAP.md](docs/progress/ROADMAP.md).
 
 <!-- title_readme:stages end -->
+
+## What still runs on ReXGlue
+
+Offline audit of main against Any360 0.1.1452 (2026-12-25): of the game's 255 imports, 244 are bound to `any360::sys` and
+`any360::gfx` by Any360's binding includes. The other 11 are video calls that `any360::sys` has but the includes do not
+bind yet, so ReXGlue's runtime still answers them until Any360 binds them (its F95): VdEnableDisableClockGating,
+VdGetCurrentDisplayGamma, VdGetCurrentDisplayInformation, VdIsHSIOTrainingSucceeded, VdPersistDisplay,
+VdQueryVideoFlags, VdQueryVideoMode, VdRetrainEDRAM, VdRetrainEDRAMWorker, VdSetDisplayMode, XGetVideoMode. No
+import is missing from Any360, and none is online-only. Also still on ReXGlue: the runtime base (the recompiled code's
+context and memory, startup, logging, settings, the loader, threads and window). Button prompts are still the game's
+own (no glyph adapter yet: its button materials sit in signed fastfiles).
 <!-- title_readme:built-on begin c44949cd -->
 ## Built on
 
