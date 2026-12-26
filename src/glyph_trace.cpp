@@ -53,22 +53,23 @@ bool HasButton(std::string name) {
 }  // namespace
 
 extern "C" REX_FUNC(sub_8220BC90) {
-  const uint32_t asset = ctx.r3.u32;
-  const uint32_t r1 = ctx.r1.u32;
-  __imp__sub_8220BC90(ctx, base);
-  if (!REXCVAR_GET(codbo_glyph_trace) || !Plausible(asset)) return;
-  PPCContext probe = ctx;
-  probe.r1.u32 = r1;
-  probe.r3.u32 = asset;
-  sub_821F6DA0(probe, base);
-  const std::string name = Text(base, probe.r3.u32, 128);
-  if (!HasButton(name)) return;
-  const uint32_t type = Load(base, asset), header = Load(base, asset + 4);
-  std::string words;
-  if (Plausible(header)) {
-    for (uint32_t w = 0; w < 0x60; w += 4) words += fmt::format(" {:08X}", Load(base, header + w));
+  // Read before the link, as the game's own override pass does (sub_8220E8E8 takes the name, then links): once linked,
+  // an overridden asset's header can already be freed (a guest read fault on 0.1.1495 when read after).
+  if (REXCVAR_GET(codbo_glyph_trace) && Plausible(ctx.r3.u32)) {
+    const uint32_t asset = ctx.r3.u32;
+    PPCContext probe = ctx;
+    sub_821F6DA0(probe, base);
+    const std::string name = Text(base, probe.r3.u32, 128);
+    if (HasButton(name)) {
+      const uint32_t type = Load(base, asset), header = Load(base, asset + 4);
+      std::string words;
+      if (Plausible(header)) {
+        for (uint32_t w = 0; w < 0x60; w += 4) words += fmt::format(" {:08X}", Load(base, header + w));
+      }
+      const std::string image_name = Plausible(header) ? Text(base, Load(base, header + kImageName), 128) : std::string();
+      REXLOG_INFO("Call of Duty: Black Ops glyph trace: type {} {} header {:08X} (+148: {}):{}", type, name, header,
+                  image_name, words);
+    }
   }
-  const std::string image_name = Plausible(header) ? Text(base, Load(base, header + kImageName), 128) : std::string();
-  REXLOG_INFO("Call of Duty: Black Ops glyph trace: type {} {} header {:08X} (+148: {}):{}", type, name, header,
-              image_name, words);
+  __imp__sub_8220BC90(ctx, base);
 }
