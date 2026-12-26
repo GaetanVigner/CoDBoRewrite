@@ -68,7 +68,7 @@ ANY360_XDK_BIND(824A7CB0, D3dState<xs::BlendEnable>)
 ANY360_XDK_BIND(824A8040, D3dState<xs::SeparateAlphaBlend>)
 CODBO_BIND_D3D(824A4810, ResourceAddRefOrOriginal)
 CODBO_BIND_D3D(824A5638, ResourceReleaseOrOriginal)
-CODBO_BIND_D3D(824B2D88, LinkShadersOrOriginal)
+ANY360_D3D_BIND(824B2D88, LinkShadersWith<3, 8, 20, 9>)
 // Its scheduling of the first three instructions aside, the same instructions as Mirror's Edge's sub_82815D78.
 ANY360_XDK_BIND_WITH(824B20F0, D3dDirtyWords, codbo_d3d::kLayout.command_cursor)
 
@@ -182,7 +182,7 @@ ANY360_D3D_CASE(hiz_control_byte1, "Field_D3D_SetHiZControlByte1", __imp__sub_82
                       cs::FieldInputs<::any360::xdk::d3d_fields::kHiZControlByte1>>);
 ANY360_D3D_CASE(resource_addref, "Resource AddRef", __imp__sub_824A4810, state::ResourceRefCountCase<false>);
 ANY360_D3D_CASE(resource_release, "Resource Release", __imp__sub_824A5638, state::ResourceRefCountCase<true>);
-ANY360_D3D_CASE(shader_link, "shader link", __imp__sub_824B2D88, state::ShaderLink);
+ANY360_D3D_CASE(shader_link, "shader link", __imp__sub_824B2D88, state::ShaderLinkWith<3, 8, 20, 9>);
 ANY360_D3D_CASE(dirty_words, "dirty words", __imp__sub_824B20F0, DirtyUpload<48, true>);
 
 // The render-state getters, each against its own code (no proof on this title before, fn-handler 2026-12-24).
