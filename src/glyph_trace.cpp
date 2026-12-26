@@ -5,10 +5,14 @@
 //
 // sub_8220BC90 (asset, allow override) links one loaded asset into the asset pool: the asset's type at +0, its header
 // at +4. sub_821F6DA0 (asset) gives an asset's name, whatever its type. sub_8259AE10 builds a streamed image's path
-// "images\%d\%s" from the image's byte at +145 and its name at +148.
+// "images\%d\%s" from the image's byte at +145 and its name at +148. sub_825951F8 (name) registers a material by
+// its name (the material asset, type 6) and returns its header: the button prompts' materials (ui_button_xenon_*) come
+// through it, not through the asset link.
 #include <cctype>
 #include <cstdint>
 #include <cstring>
+#include <mutex>
+#include <set>
 #include <string>
 
 #include <rex/cvar.h>
@@ -21,6 +25,7 @@ REXCVAR_DEFINE_BOOL(codbo_glyph_trace, false, "Game",
 
 REX_EXTERN(__imp__sub_8220BC90);
 REX_EXTERN(sub_821F6DA0);
+REX_EXTERN(__imp__sub_825951F8);
 
 namespace {
 
@@ -72,4 +77,24 @@ extern "C" REX_FUNC(sub_8220BC90) {
     }
   }
   __imp__sub_8220BC90(ctx, base);
+}
+
+extern "C" REX_FUNC(sub_825951F8) {
+  const uint32_t name_address = ctx.r3.u32;
+  __imp__sub_825951F8(ctx, base);
+  if (!REXCVAR_GET(codbo_glyph_trace)) return;
+  const std::string name = Text(base, name_address, 128);
+  if (!HasButton(name)) return;
+  {
+    static std::mutex mutex;
+    static std::set<std::string> seen;
+    std::lock_guard lock(mutex);
+    if (!seen.insert(name).second) return;
+  }
+  const uint32_t header = ctx.r3.u32;
+  std::string words;
+  if (Plausible(header)) {
+    for (uint32_t w = 0; w < 0x60; w += 4) words += fmt::format(" {:08X}", Load(base, header + w));
+  }
+  REXLOG_INFO("Call of Duty: Black Ops glyph trace: material {} header {:08X}:{}", name, header, words);
 }

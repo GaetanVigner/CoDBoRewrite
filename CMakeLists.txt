@@ -18,6 +18,7 @@ set(CODBO_SOURCES
     src/error_log.cpp
     src/frame_limit.cpp
     src/glyph_trace.cpp
+    src/route_anchor.cpp
     src/xdk_natives.cpp
 )
 
